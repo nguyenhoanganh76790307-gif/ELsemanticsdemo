@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Semantics Study Guide: Units 9, 10, 11, 27</title>
+<title>Pragmatics Study Guide: Units 2, 21–26</title>
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mut:#5f6670;--line:#dcd8cf;--ex:#fbf7ec;
@@ -60,6 +60,11 @@ textarea:focus{outline:2px solid var(--c);border-color:var(--c)}
 .tools button{font:inherit;font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}.tools #st{margin-right:auto}
 @media print{.tools,.seg,.road{display:none}textarea{min-height:120px}}
 
+:root{--p1:#2563eb;--p2:#0d9488;--p3:#c2410c;--p4:#7c3aed;--p5:#be185d;--p6:#4d7c0f;--p7:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--p1:#6ea0ff;--p2:#3fd0c0;--p3:#ff9a62;--p4:#b79cff;--p5:#ff7eb6;--p6:#a3d65c;--p7:#ffb84d}}
+:root[data-theme="dark"]{--p1:#6ea0ff;--p2:#3fd0c0;--p3:#ff9a62;--p4:#b79cff;--p5:#ff7eb6;--p6:#a3d65c;--p7:#ffb84d}
+.tab{padding:6px 11px;font-size:.88rem}
+
 .pbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:18px}
 .trk{flex:1;min-width:120px;height:10px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent);overflow:hidden}.trk i{display:block;height:100%;background:var(--c);transition:width .3s}
 .topic{margin:0 0 24px}
@@ -93,388 +98,345 @@ textarea:focus{outline:2px solid var(--c);border-color:var(--c)}
 <body>
 <div class="wrap">
 <header>
-<h1>Semantics Study Guide</h1>
+<h1>Pragmatics Study Guide</h1>
 <p class="sub">Hurford, Heasley &amp; Smith, <i>Semantics: A Coursebook</i> (2nd ed.). Each unit has a Theory page and an Exercises page (all exercises from the book) with a box under each one for your answer, plus a Quiz to check your understanding.</p>
 </header>
-<div class="map"><b>Your topic list → book units.</b> Sense properties of sentences = <b>Unit 9</b> · Sense relations = <b>Units 10–11</b> · Non-literal meaning = <b>Unit 27</b>. Pragmatics (Units 2, 21–26) comes in the next part.</div>
+<div class="map"><b>Your topic list → book units.</b> Sentence, utterance, proposition = <b>Unit 2</b> · Speech acts = <b>Units 21–24</b> · Propositions and illocutions = <b>Unit 25</b> · Conversational implicature = <b>Unit 26</b>. (Semantics is in the other guide.)</div>
 <nav id="nav"></nav>
 <div id="tools" class="tools" style="display:none"><span id="st">Answers save automatically</span><button id="copy">Copy all my answers</button><button id="dl">Download .txt</button><button id="clr">Clear</button></div>
 <main id="main"></main>
 </div>
 <script>
 const U=[
-{id:'u9',n:'Unit 9',t:'Sense properties and stereotypes',pg:'book pp. 93–104',c:'--c9',rows:[
-{h:'What is “sense”?',p:'p. 94',
-k:`<div class="def"><b>Sense</b> = the indispensable <b>hard core of meaning</b> of an expression, ignoring context.</div>
-<ul><li>Sense of an expression = its <b>sense properties</b> + its <b>sense relations</b> to other expressions.</li>
-<li>Sense belongs to words and sentences, <b>not</b> to speaker meaning on one occasion.</li>
-<li>Disagreements are only about facts once the meanings are agreed.</li></ul>`,
-e:`<p>Each dialogue gets stuck. Which meaning convention does B ignore?</p>
-<ol><li>“It was a cat.” / “But how do you know it was an <i>animal</i>?”</li>
-<li>“My neighbour’s child is an <i>adult</i>… still a child.”</li>
-<li>“I <i>killed</i> the parrot.” / “No, it’s not <i>dead</i>.”</li></ol>`,
-a:`(1) <i>cat</i> includes <i>animal</i>. (2) <i>adult</i> excludes <i>child</i>. (3) anything <i>killed</i> is necessarily <i>dead</i>.`},
-{h:'Analytic, synthetic, contradiction',p:'pp. 95–97',
-k:`<table><tr><th>Type</th><th>Truth</th><th>Example</th></tr>
-<tr><td><b>Analytic</b></td><td>necessarily TRUE (by the senses of its words)</td><td>All elephants are animals</td></tr>
-<tr><td><b>Synthetic</b></td><td>true or false, depends on the world</td><td>John is from Ireland</td></tr>
-<tr><td><b>Contradiction</b></td><td>necessarily FALSE</td><td>This animal is a vegetable</td></tr></table>
-<ul><li>Adding or removing <i>not</i> flips analytic ↔ contradiction.</li>
-<li>Only for statements: questions and commands can’t be true/false.</li>
-<li>Synthetic sentences are informative; analytic ones and contradictions are not.</li>
-<li>These are sense <b>properties</b> of sentences (they depend on relations like hyponymy).</li></ul>`,
-e:`<p>Mark A, S or C:</p>
-<ol><li>Sam’s wife is married</li><li>John’s brother is nine years old</li>
-<li>That girl is her own mother’s mother</li><li>Some typewriters are dusty</li>
-<li>If it breaks, it breaks</li><li>John killed Bill, who remained alive for many years after</li></ol>
-<p><em class="x">Study guide Q8: why are synthetic sentences informative but analytic ones not?</em></p>`,
-a:`(1) A (2) S (3) C (4) S (5) A (6) C.<br>Q8: a synthetic sentence tells you something about the world you didn’t already know; an analytic one only repeats what the word meanings already guarantee.`},
-{h:'Necessary and sufficient conditions',p:'pp. 99–101',
-k:`<div class="def"><b>Necessary condition</b>: a thing MUST meet it (four-sided for <i>square</i>).<br><b>Sufficient set</b>: if all are met, the predicate is guaranteed (plane figure + four equal sides + right angles).</div>
-<ul><li>Full definitions work for a few predicates: kinship terms, shapes (<i>father</i> = male parent).</li>
-<li>Wittgenstein’s <b>game</b>: no definition covers all games, yet dictionary definitions still help.</li>
-<li>Every predicate has <i>some</i> necessary/sufficient ingredients.</li></ul>`,
-e:`<p>Yes or No?</p>
-<ol><li>Is <i>male</i> necessary for <i>bachelor</i>?</li>
-<li>Is <i>adult, male, human, unmarried</i> sufficient for <i>bachelor</i>?</li>
-<li>Is <i>three-dimensional + circular in cross-section</i> sufficient for <i>sphere</i>?</li>
-<li>Is <i>hexagon</i> = “five-sided plane figure”?</li>
-<li>Is <i>flower</i> necessary for <i>rose</i>?</li></ol>`,
-a:`(1) Yes (2) Yes (the book notes debate over monks/priests) (3) No, a cylinder also fits (4) No, hexagons have six sides (5) Yes.`},
-{h:'Stereotype vs prototype',p:'pp. 101–103',
-k:`<table><tr><th></th><th>Thing(s)</th><th>Abstract description</th></tr>
-<tr><td>All examples</td><td><b>Extension</b></td><td><b>Sense</b></td></tr>
-<tr><td>Typical examples</td><td><b>Prototype</b></td><td><b>Stereotype</b></td></tr></table>
-<ul><li><b>Stereotype</b> = list of <i>typical</i> features (cat: furry, four legs, about 50 cm…).</li>
-<li><b>Prototype</b> = an actual typical thing; a stereotype describes it.</li>
-<li>You can know a stereotype without ever meeting a prototype (<i>ghost</i>, <i>flying saucer</i>).</li>
-<li>Stereotype is less basic than sense.</li></ul>`,
-e:`<ol><li>Give four features for the stereotype of <i>elephant</i> (nothing that belongs to its sense).</li>
-<li>Give four features for the stereotype of <i>cup</i>.</li>
-<li>Q11: What is the difference between prototype and stereotype?</li></ol>`,
-a:`(1) e.g. grey, thick-skinned, trunk, tusks, weighs tons. (2) e.g. small, round in cross-section, handle, made to fit a saucer. (3) Prototype = a particular typical thing; stereotype = the list of typical features describing it, which may allow a range (colours) where a prototype is one specific value.`}
-]},
-{id:'u10',n:'Unit 10',t:'Sense relations (1): identity and similarity',pg:'book pp. 105–119',c:'--c10',rows:[
-{h:'Synonymy',p:'pp. 106–107',
-k:`<div class="def"><b>Synonymy</b>: two predicates with the same (partial) sense: <i>stubborn/obstinate</i>.</div>
-<ul><li>Strict: identity of sense, so perfect synonyms are rare.</li>
-<li>Ignores style/dialect: <i>kids/children</i>, <i>fall/autumn</i>.</li>
-<li>Holds between <b>predicates</b> (a word in one sense), not word forms: <i>hide</i><sub>2</sub> = <i>conceal</i>.</li>
-<li>Test with a sentence frame: <i>deep/profound</i> sympathy, but a <i>deep</i> river.</li></ul>`,
-e:`<p>Same sense (S) or different (D)?</p>
-<ol><li>conceal / hide the evidence</li><li>These tomatoes are large / ripe</li>
-<li>a wide / broad street</li><li>buy a new house / apartment</li>
-<li>wound in his head / guts</li></ol>
-<p><em class="x">Then: for <i>ripe/mature</i> and <i>side/edge</i> write one sentence where both fit and one where only one fits.</em></p>`,
-a:`(1) S (2) D (3) S (4) D (5) D.<br>e.g. a ripe/mature cheese vs <i>a mature person</i> (not “ripe”); the house is at the side/edge of the lake vs <i>opposite sides</i> of the world.`},
-{h:'Paraphrase',p:'pp. 108–109',
-k:`<div class="def"><b>Paraphrase</b>: two sentences expressing the same proposition (same referents assumed).</div>
-<ul><li>Paraphrase is to <b>sentences</b> what synonymy is to <b>predicates</b>.</li>
-<li>Always same truth value: if A is true B is true, and vice versa.</li>
-<li>Equivalent test: they have <b>exactly the same entailments</b>.</li>
-<li>Active/passive, <i>sold to/bought from</i>, and word-order variants count.</li></ul>`,
-e:`<p>Paraphrase (P) or not (NP)?</p>
-<ol><li>John is the parent of James / James is the child of John</li>
-<li>John is the parent of James / James is the parent of John</li>
-<li>The fly was on the wall / The wall was under the fly</li>
-<li>Some countries have no coastline / Not all countries have a coastline</li>
-<li>Jerry took out the garbage / Jerry took the garbage out</li></ol>`,
-a:`(1) P (2) NP (3) NP (4) P (5) P.`},
-{h:'Hyponymy',p:'pp. 109–111',
-k:`<div class="def"><b>Hyponymy</b>: the sense of one predicate is included in another. <i>scarlet</i> is a <b>hyponym</b> of <i>red</i> (the <b>superordinate</b>).</div>
-<ul><li>Hyponyms of the same superordinate are <b>co-hyponyms</b> (<i>oak, ash, beech</i> under <i>tree</i>).</li>
-<li>Superordinate = more general; hyponym = more specific (more information, fewer referents).</li>
-<li>Synonymy = <b>symmetrical hyponymy</b> (each is a hyponym of the other).</li>
-<li><b>Intension</b> = sense (logicians’ term). Senses: <i>cow</i> includes <i>animal</i>. Extensions: all cows ⊂ all animals.</li></ul>`,
-e:`<ol><li>Add hyponyms: <i>pig</i> (sow, …), <i>tree</i> (beech, …), <i>emotion</i> (fear, …).</li>
-<li>Q11a: Arrange as a taxonomy and mark co-hyponyms: <i>hammer, screwdriver, wrench, awl, tool, pliers</i></li>
-<li>Q14: Hyponymy is to ____ as synonymy is to ____.</li></ol>`,
-a:`(1) piglet, boar / oak, sycamore / love, anger. (2) <i>tool</i> on top; the other five are co-hyponyms. (3) Hyponymy is to <b>entailment</b> as synonymy is to <b>paraphrase</b> (word-level ↔ sentence-level).`},
-{h:'Entailment',p:'pp. 111–114',
-k:`<div class="def">X <b>entails</b> Y if Y must be true whenever X is true. <i>John killed Bill</i> ⊨ <i>Bill died</i>.</div>
-<ul><li>Entailment is <b>transitive</b>: X⊨Y and Y⊨Z gives X⊨Z.</li>
-<li>Paraphrase = <b>two-way</b> (symmetric) entailment.</li></ul>
-<table><tr><th></th><th>Words</th><th>Sentences</th></tr>
-<tr><td>one-way</td><td>hyponymy</td><td>entailment</td></tr>
-<tr><td>two-way</td><td>synonymy</td><td>paraphrase</td></tr></table>`,
-e:`<p>Correct (C) or incorrect (I)?</p>
-<ol><li>John cooked an egg entails John boiled an egg</li>
-<li>John boiled an egg entails John cooked an egg</li>
-<li>I saw a boy entails I saw a person</li>
-<li>John stole a car entails John took a car</li>
-<li>His speech disturbed me entails His speech deeply disturbed me</li></ol>`,
-a:`(1) I (2) C (3) C (4) C (5) I. The more specific sentence entails the more general one, not the reverse.`},
-{h:'Basic Rule of Sense Inclusion (and its exceptions)',p:'pp. 114–116, 119',
-k:`<div class="def"><b>Basic Rule</b>: if sentences A and B differ only in that A has X, B has Y, and X is a hyponym of Y, then <b>A entails B</b>.<br><i>Henry chewed a tulip</i> ⊨ <i>…a flower</i>.</div>
-<ul><li><b>Negation reverses it</b>: <i>not … a flower</i> ⊨ <i>not … a tulip</i>.</li>
-<li><b><i>All</i> reverses it</b> too (only if the set exists).</li>
-<li><b>Gradable adjectives</b> break it: a big mouse is not a big animal, so no entailment.</li></ul>`,
-e:`<ol><li>Q15: a) Mary bought a house; b) Mary bought a building. Entailment?</li>
-<li>Q16: Why does the rule fail for “Mary did not buy a house / …a building” and “Mary bought all the houses / …all the buildings”?</li>
-<li>Q17: Mary bought a big house / Mary bought a big building. Entailment?</li></ol>`,
-a:`(1) a ⊨ b (house is a hyponym of building). (2) With <i>not</i> and <i>all</i> the direction flips: (b) entails (a). (3) None: <i>big</i> is relative to the noun, so a big house isn’t necessarily a big building.`}
-]},
-{id:'u11',n:'Unit 11',t:'Sense relations (2): oppositeness and ambiguity',pg:'book pp. 120–140',c:'--c11',rows:[
-{h:'Four kinds of “opposite”',p:'pp. 121–126',
-k:`<table><tr><th>Type</th><th>Key idea</th><th>Ex.</th></tr>
-<tr><td><b>Binary</b> (complementary)</td><td>two terms cover everything; one entails <i>not</i> the other</td><td>dead/alive</td></tr>
-<tr><td><b>Converse</b></td><td>same relation, reversed order</td><td>buy/sell</td></tr>
-<tr><td><b>Multiple incompatibility</b></td><td>3+ mutually exclusive terms (co-hyponyms)</td><td>seasons</td></tr>
-<tr><td><b>Gradable</b></td><td>ends of a scale; take <i>very</i> / <i>how?</i></td><td>hot/cold</td></tr></table>
-<ul><li><i>give/take</i> and <i>come/go</i> are not exact converses.</li>
-<li>Non-gradable: <i>electrical, triangular</i>.</li></ul>`,
-e:`<p>Classify B / M / C / G:</p>
-<ol><li>cat – dog</li><li>easy – difficult</li><li>better than – worse than</li>
-<li>deciduous – evergreen</li><li>pass – fail</li></ol>
-<p>Binary antonyms? <i>chalk–cheese</i>, <i>same–different</i>, <i>love–hate</i></p>`,
-a:`(1) M (2) G (3) C (4) B (5) B. chalk–cheese No; same–different Yes; love–hate No (you can neither love nor hate).`},
-{h:'Contradictoriness vs contradiction',p:'pp. 126–128, 138',
-k:`<ul><li><b>Contradiction</b> = a sense <i>property</i> of ONE sentence (necessarily false).</li>
-<li><b>Contradictoriness</b> = a sense <i>relation</i> between TWO sentences: they can’t both be true, i.e. one entails the negation of the other.</li>
-<li>Antonymy is the word-level counterpart.</li>
-<li>Swapping antonyms does <b>not</b> always give contradictories: <i>three male cats / three female cats</i>, <i>some people love / hate Californians</i>.</li></ul>`,
-e:`<p>Q7: Contradictories?</p>
-<ol><li>Max baked the cake / The cake was baked by Max</li>
-<li>Max is Sam’s father / Max is Sam’s child</li>
-<li>This class begins at 9:45 a.m. / …at 8:45 p.m.</li>
-<li>Jane died / Jane is still alive</li></ol>`,
-a:`(1) No, they are paraphrases. (2) Yes (3) Yes (4) Yes: each entails the negation of the other.`},
-{h:'Ambiguity: lexical vs structural',p:'pp. 128–129, 135–136',
-k:`<div class="def">A sentence is <b>ambiguous</b> if it has two paraphrases that are not paraphrases of each other.</div>
-<ul><li><b>Lexical</b>: one word has two senses (<i>The captain corrected the list</i>).</li>
-<li><b>Structural</b>: different grammar groupings, with no ambiguous word (<i>The chicken is ready to eat</i>).</li>
-<li>Show structure with brackets: <b>[old men] and women</b> vs <b>old [men and women]</b>.</li>
-<li>An ambiguous word has two synonyms that aren’t synonyms of each other (<i>trunk</i>).</li></ul>`,
-e:`<p>Give two non-equivalent paraphrases, then say lexical or structural:</p>
-<ol><li>The chicken is ready to eat</li><li>Visiting relatives can be boring</li>
-<li>They passed the port at midnight</li><li>The captain corrected the list</li>
-<li>The boy saw the man with a telescope</li></ol>`,
-a:`(1) ready to be eaten / ready to eat food: structural. (2) visiting them is boring / relatives who visit are boring: structural. (3) seaport / port wine: lexical. (4) corrected the inventory / the tilt: lexical. (5) the boy used the telescope / the man had it: structural.`},
-{h:'Homonymy, polysemy, vagueness',p:'pp. 130–132',
-k:`<table><tr><th>Term</th><th>Senses are…</th><th>Ex.</th></tr>
-<tr><td><b>Homonymy</b></td><td>unrelated, by accident</td><td>bank (money / river)</td></tr>
-<tr><td><b>Polysemy</b></td><td>clearly related</td><td>mouth (river / animal)</td></tr>
-<tr><td><b>Vagueness</b></td><td>one flexible sense</td><td>aunt</td></tr></table>
-<ul><li>These form a <b>continuum</b>: homonymy ← polysemy → vagueness, so lines are hard to draw.</li>
-<li>Polysemy works across parts of speech (<i>run</i>).</li></ul>`,
-e:`<p>Homonymy (H) or polysemy (P)?</p>
-<ol><li>bark (dog / tree)</li><li>fork (road / cutlery)</li><li>tail (coat / animal)</li>
-<li>steer (guide / young bull)</li><li>punch (blow / drink)</li></ol>
-<p><em class="x">Q14: why is the homonymy/polysemy line hard to draw, and why do lexicographers care?</em></p>`,
-a:`(1) H (2) P (3) P (4) H (5) H. Q14: relatedness is a matter of degree and speakers’ intuitions; dictionaries must decide whether to list one entry or several.`},
-{h:'Words vs sentences; what is not ambiguity',p:'pp. 133–136',
-k:`<p><b>Correct statement:</b> some sentences with ambiguous words are ambiguous, others aren’t; and some sentences with <u>no</u> ambiguous words are ambiguous.</p>
-<table><tr><th></th><th>Ambiguous sentence</th><th>Unambiguous</th></tr>
-<tr><td>Has ambiguous word</td><td>✔</td><td>✔</td></tr>
-<tr><td>No ambiguous word</td><td>✔ (structural)</td><td>✔</td></tr></table>
-<ul><li><b>Not ambiguity</b>: <b>referential versatility</b> (<i>she</i> refers to many people, one sense) and <b>vagueness</b> (<i>hill/mountain</i>).</li></ul>`,
-e:`<p>Ambiguous (A) or not (NA)?</p>
-<ol><li>A KIND young man helped me CROSS the road</li><li>I’m very CROSS with you</li>
-<li>I observed John in the garden</li><li>We had to decide on the bus</li></ol>
-<p><em class="x">Q18 test: only an ambiguous word lets you say “I punched the paper but I didn’t punch the paper.”</em></p>`,
-a:`(1) NA (2) NA (3) A, structural (4) A, structural. Items 1–2 contain ambiguous words but the context fixes the sense; 3–4 have none yet are ambiguous.`}
-]},
-{id:'u27',n:'Unit 27',t:'Non-literal meaning: idioms, metaphor, metonymy',pg:'book pp. 327–344',c:'--c27',rows:[
-{h:'Literal vs non-literal; idioms',p:'pp. 327–329',
-k:`<div class="def"><b>Idiom</b>: multi-word phrase whose meaning is idiosyncratic and <b>not compositional</b> (not built from its words’ literal senses).</div>
-<ul><li>Literal meaning: independent of context and compositional. Non-literal meaning is speaker meaning.</li>
-<li>Most idioms also have a possible literal reading; <b>context</b> decides: <i>let the cat out of the bag</i> (reveal a secret).</li>
-<li>Many idioms are partly compositional and metaphorical in origin.</li></ul>`,
-e:`<p>Give the literal and idiomatic sense and a context for each:</p>
-<ol><li>The people let their hair down</li><li>We hauled them over the coals</li>
-<li>He put his foot in his mouth</li></ol>`,
-a:`(1) literal: hair hangs loose / idiomatic: relaxed and behaved freely (party). (2) carried something over hot coals / disciplined people. (3) a foot actually in a mouth (a dog licking) / said something inappropriate.`},
-{h:'Metaphor (Lakoff &amp; Johnson)',p:'pp. 329–333',
-k:`<div class="def"><b>Metaphor</b>: a mental mapping from a familiar <b>source domain</b> onto a less familiar, abstract <b>target domain</b>.</div>
-<ul><li>Written in caps: <b>TARGET IS SOURCE</b> (ARGUMENT IS WAR).</li>
-<li><b>Frozen/isolated</b> metaphors stand alone: <i>My car is a lemon</i>, <i>Dr Jones is a butcher</i> (can’t say <i>a pear</i>).</li>
-<li>Literal reading is anomalous, so we look for the intended meaning; a <b>simile</b> (“like a lemon”) is a related view.</li></ul>`,
-e:`<p>What is anomalous literally, and what is meant?</p>
-<ol><li>Frank is a snake in the grass</li><li>Sam is a pig</li>
-<li>Marie is sitting at the head of the table</li></ol>`,
-a:`(1) Frank is classed as a snake / untrustworthy. (2) Sam is classed as a pig / sloppy. (3) a table has no literal head / she sits at the end reserved for the important person.`},
-{h:'Structural and orientational metaphors',p:'pp. 333–336',
-k:`<p><b>Structural</b>: one whole concept structured by another, with many expressions: <b>ARGUMENT IS WAR</b> (attack, defend, win), <b>TIME IS MONEY</b>, <b>LIFE IS A JOURNEY</b>.</p>
-<ul><li>One target can have several sources: IDEAS ARE MONEY / PEOPLE / PLANTS.</li></ul>
-<p><b>Orientational</b>: spatial orientation (up/down) gives structure: <b>HAPPY IS UP</b>.</p>
-<ul><li>Systematic and grounded in physical/cultural experience; all UP metaphors are positive.</li></ul>`,
-e:`<p>Name the metaphor:</p>
-<ol><li>We have come to a crossroads in our life</li><li>Stop wasting my time</li>
-<li>Her ideas spawned new approaches / He is the father of modern biology</li>
-<li>That idea died on the vine</li></ol>
-<p>Which UP metaphor? (a) peak of health (b) on top of the situation (c) number keeps going up (d) high standards</p>`,
-a:`(1) LIFE IS A JOURNEY (2) TIME IS MONEY (3) IDEAS ARE PEOPLE (4) IDEAS ARE PLANTS. (a) HEALTH IS UP (b) CONTROL IS UP (c) MORE IS UP (d) VIRTUE IS UP.`},
-{h:'Ontological metaphors and personification',p:'pp. 336–338',
-k:`<div class="def"><b>Ontological</b>: abstract things (events, emotions, ideas) treated as objects or substances.</div>
-<ul><li><b>Entity/substance</b>: INFLATION IS AN ENTITY. It lets us <b>refer</b>, <b>quantify</b>, <b>identify aspects</b>, <b>identify causes</b>, <b>set goals</b>.</li>
-<li><b>Container</b>: states/events have an inside (<i>in love</i>, <i>fell into depression</i>).</li>
-<li><b>Personification</b>: the entity is given human traits (<i>Cancer caught up with him</i>).</li></ul>`,
-e:`<p>Which function is shown?</p>
-<ol><li>John set out to seek his fame and fortune</li><li>His fear of flying is getting better</li>
-<li>Mary has a lot of hostility toward her brother</li>
-<li>His lack of moral fibre makes him weak</li></ol>
-<p>Container? <i>John and Mary are in love</i></p>`,
-a:`(1) goal / motivating action (2) referring (3) quantifying (4) identifying a cause. Container: yes, <i>being in love</i> is a container (state).`},
-{h:'Metonymy',p:'pp. 338–340',
-k:`<div class="def"><b>Metonymy</b>: an entity refers to another entity <b>associated</b> with it: <i>The ham sandwich is waiting for his bill</i>.</div>
-<ul><li>Systematic, not random. Common types: PART FOR WHOLE, PLACE FOR INSTITUTION, PLACE FOR EVENT, PRODUCER FOR PRODUCT, CONTROLLER FOR CONTROLLED, OBJECT USED FOR USER, INSTITUTION FOR PEOPLE RESPONSIBLE, FACE FOR PERSON.</li>
-<li>Unlike metaphor (comparison across domains), metonymy is a <b>link within one domain</b>.</li></ul>`,
-e:`<p>Name the metonymy type:</p>
-<ol><li>Watergate was an important scandal</li><li>The rancher needs more hands</li>
-<li>Hollywood keeps putting out mediocre movies</li><li>The art collector bought an expensive Picasso</li>
-<li>Hitler conquered Poland</li><li>She’s just another pretty face</li></ol>`,
-a:`(1) PLACE FOR EVENT (2) PART FOR WHOLE (3) PLACE FOR INSTITUTION (4) PRODUCER FOR PRODUCT (5) CONTROLLER FOR CONTROLLED (6) FACE FOR PERSON.`}
-]}
+{id:'u2',n:'Unit 2',t:'Sentences, utterances and propositions',pg:'book pp. 16–25',c:'--p1',rows:[
+{h:'Utterance',p:'pp. 16–17',k:`<div class="def"><b>Utterance</b> = any stretch of talk by one person, with silence before and after. The USE of language by a speaker on a particular occasion.</div>
+<ul><li>A <b>physical event</b>: it happens at a time and place, can be loud, slow, in an accent, and “dies on the wind”.</li>
+<li>May be a word, a phrase, a sentence or several sentences, even a fragment.</li>
+<li>Must be real language (a nonsense string is not an utterance).</li>
+<li>Same sentence read twice = two utterances.</li></ul>`},
+{h:'Sentence',p:'pp. 17–20',k:`<div class="def"><b>Sentence</b> = an abstract string of words put together by a language’s grammar; the <i>ideal</i> string behind many utterances. Also: a grammatically complete string expressing a complete thought.</div>
+<ul><li>Not an event: no time, place, loudness or accent. But it <b>does</b> belong to a language.</li>
+<li>Different words or different order = different sentence (<i>rolled up the carpet</i> ≠ <i>rolled the carpet up</i>).</li>
+<li><b>Notation:</b> ‘single quotes’ = utterance; <i>italics</i> = sentence/word.</li>
+<li>Non-sentences (<i>‘Coffee, please’</i>, <i>‘In 1832’</i>) are understood as abbreviations of whole sentences.</li></ul>`},
+{h:'Proposition',p:'pp. 20–23',k:`<div class="def"><b>Proposition</b> = the part of the meaning of a declarative utterance that describes a state of affairs.</div>
+<ul><li><b>Truth test:</b> if one sentence can be true while the other is false, they express different propositions.</li>
+<li>True propositions = facts; false ones aren’t. You can entertain either, but only true ones can be <b>known</b>.</li>
+<li>A declarative <b>asserts</b> a proposition; an interrogative or imperative only <b>mentions</b> it. Same <b>propositional content</b>: <i>John can go</i> / <i>Can John go?</i></li>
+<li>Propositions belong to <b>no language</b> (perfect translations share one).</li></ul>`},
+{h:'How the three relate',p:'pp. 23–24',k:`<table><tr><th></th><th>Utterance</th><th>Sentence</th><th>Proposition</th></tr>
+<tr><td>loud / quiet</td><td>✔</td><td>✘</td><td>✘</td></tr><tr><td>grammatical or not</td><td>✔</td><td>✔</td><td>✘</td></tr>
+<tr><td>true / false</td><td>✔</td><td>✔</td><td>✔</td></tr><tr><td>accent</td><td>✔</td><td>✘</td><td>✘</td></tr><tr><td>in a language</td><td>✔</td><td>✔</td><td>✘</td></tr></table>
+<ul><li>Family tree: one proposition → many sentences → each uttered endlessly many times.</li>
+<li>A proposition is public and not a process; a <i>thought</i> is private.</li></ul>`}]},
+{id:'u21',n:'Unit 21',t:'Speech acts',pg:'book pp. 260–268',c:'--p2',rows:[
+{h:'Words do things',p:'pp. 260–263',k:`<div class="def"><b>Assertion</b>: uttering a declarative and committing yourself to a state of affairs. <b>Descriptive Fallacy</b>: the view that the only purpose of assertions is to describe.</div>
+<ul><li>Referring and asserting are purely linguistic acts.</li>
+<li>Speakers also warn, complain, insult, reassure… These acts belong to <b>utterance meaning</b>, not sentence meaning.</li>
+<li>One sentence can perform many different acts (<i>There’s a piece of fish on the table</i>).</li>
+<li>Many acts (congratulating, bidding, promising) can be done by words <i>or</i> gestures.</li></ul>`},
+{h:'Performative vs constative',p:'pp. 263–264',k:`<div class="def"><b>Performative</b>: an utterance that performs an act AND describes it at once (<i>‘I promise to repay you’</i>).<br><b>Constative</b>: an assertion that isn’t performative (<i>‘I’m trying to open this box’</i>).</div>
+<ul><li><i>‘John promised to repay me’</i> describes a promise but isn’t one, so it is constative.</li>
+<li>Describing a belief or state (<i>I believe, I think</i>) is constative.</li>
+<li>Performativity belongs to <b>utterances</b>, not sentences or propositions.</li></ul>`},
+{h:'Performative verbs and the hereby test',p:'pp. 265–267',k:`<div class="def"><b>Performative verb</b>: in a simple positive present sentence with a 1st person singular subject, it makes the utterance performative (<i>apologize, promise, declare, condemn</i>; not <i>argue, squeal, punish</i>).</div>
+<ul><li>Typical pattern: <b>I + performative verb, present tense</b>.</li>
+<li><b>Exceptions</b> with other subjects: <i>You are hereby forbidden…</i> (2nd), <i>Passengers are requested…</i> (3rd), <i>We thank you</i> (1st plural).</li>
+<li><b>Hereby test</b>: if <i>hereby</i> fits naturally, it is performative (<i>I hereby warn you</i> ✔, <i>I hereby believe</i> ✘).</li>
+<li>Public-ceremony verbs: <i>name, baptize, pronounce, declare, plead</i>.</li></ul>`}]},
+{id:'u22',n:'Unit 22',t:'Perlocutions and illocutions',pg:'book pp. 269–280',c:'--p3',rows:[
+{h:'Sentence types and typical acts',p:'pp. 269–271',k:`<table><tr><th>Sentence type</th><th>Typical act</th></tr><tr><td>declarative</td><td>asserting</td></tr><tr><td>interrogative</td><td>asking</td></tr><tr><td>imperative</td><td>ordering</td></tr></table>
+<ul><li>All types perform acts, giving a unified account of meaning.</li>
+<li>The match has many exceptions: <i>It’s cold in here</i> (declarative) can order; <i>Is it right to condone thuggery?</i> (interrogative) asserts.</li></ul>`},
+{h:'Perlocution vs illocution',p:'pp. 271–277',k:`<div class="def"><b>Perlocution</b>: the act of causing an <u>effect</u> on the hearer (frighten, amuse, persuade).<br><b>Illocution</b>: the act in terms of its place in a <u>social convention</u>; the speaker’s intention (thank, accuse, promise, warn, offer, greet…).</div>
+<table><tr><th></th><th>Illocution</th><th>Perlocution</th></tr><tr><td>intended?</td><td>yes</td><td>not always</td></tr><tr><td>speaker’s control</td><td>full</td><td>not full</td></tr><tr><td>evident</td><td>when the utterance is made</td><td>usually afterwards</td></tr></table>
+<ul><li>Illocutions: <i>claiming, denying, predicting, mocking</i>. Perlocutions: <i>distracting, hurting, persuading</i>.</li>
+<li>Illocutions relate systematically to sentence types, so later units concentrate on them.</li>
+<li>Illocutions form a “social coinage”, exchanged in sequences (accusation → denial).</li></ul>`},
+{h:'Other acts in an utterance',p:'pp. 277–278',k:`<div class="def"><b>Phonic act</b>: making vocal sounds.<br><b>Propositional act</b>: referring + predicating.</div>
+<ul><li>A parrot saying ‘Fire’ makes a phonic act only (no propositional or illocutionary act), though someone might still be perlocutionarily affected.</li>
+<li>Full picture of an utterance: phonic + propositional + illocutionary + perlocutionary.</li></ul>`}]},
+{id:'u23',n:'Unit 23',t:'Felicity conditions',pg:'book pp. 281–288',c:'--p4',rows:[
+{h:'Felicity conditions',p:'pp. 281–284',k:`<div class="def"><b>Felicity conditions</b>: conditions that must hold for an illocutionary act to be carried out properly (felicitously).</div>
+<ul><li>Ordering: the speaker has authority over the hearer (servant → Queen is infelicitous).</li>
+<li>Accusing: the deed must be wrong in some way.</li>
+<li>Promising: the speaker intends to do it, and the hearer wants it.</li>
+<li><b>Truth conditions</b> apply to declaratives only; felicity conditions apply to <b>all sentence types</b> (wider application).</li></ul>`},
+{h:'Finding them: when an act misfires',p:'pp. 284–285',k:`<ul><li>Imagine an act that goes slightly wrong, then say what condition was broken.</li>
+<li>Offering a cigarette the hearer already holds is odd, so the hearer must not already have the thing offered.</li>
+<li>The act is still performed; it is just <b>infelicitous</b>.</li></ul>`},
+{h:'Sincerity conditions and metalanguage',p:'pp. 285–287',k:`<div class="def"><b>Sincerity condition</b>: must hold for the act to be sincere; failing it doesn’t stop the act being performed (insincere apology is still an apology).</div>
+<ul><li>A <b>subtype</b> of felicity condition.</li>
+<li>Examples: congratulating needs belief the thing is praiseworthy; challenging needs belief it’s difficult; thanking needs approval; criticising needs <i>dis</i>approval.</li>
+<li><b>Link between sentence and utterance meaning:</b> language can describe acts (<i>accuse</i> names accusing), so it is its own <b>metalanguage</b>. This creates circularity in doing semantics.</li></ul>`}]},
+{id:'u24',n:'Unit 24',t:'Direct and indirect illocutions',pg:'book pp. 289–302',c:'--p5',rows:[
+{h:'Working out the illocution',p:'pp. 289–291',k:`<ul><li>Speakers reliably tell the act from the form of the sentence (<i>Would you like a cup of coffee?</i> = offering/enquiring/asking, never warning).</li>
+<li>Some cases are unclear (<i>threat or promise?</i>).</li>
+<li>One utterance can have <b>several illocutions at once</b> (<i>That will be 88p, please</i> = informing + requesting).</li></ul>`},
+{h:'Direct vs indirect',p:'pp. 291–293',k:`<div class="def"><b>Direct illocution</b>: the one indicated by a literal reading of form and vocabulary.<br><b>Indirect illocution</b>: any further one.</div>
+<ul><li><i>Can you pass the salt?</i> Direct: enquiry about ability. Indirect: request.</li>
+<li><b>Evidence:</b> a pedantic, unhelpful reply answers the direct one (<i>‘Yes, I can’</i>), a helpful reply answers the indirect one (passes it).</li></ul>`},
+{h:'The rule: via felicity conditions',p:'pp. 293–294',k:`<div class="def"><b>Rule</b>: where the direct illocution is deliberately infelicitous, the indirect one is the act whose felicity condition has been mentioned.</div>
+<ul><li>Enquiring needs: the speaker doesn’t know the answer, and thinks the hearer does.</li>
+<li>Everyone can pass salt, so <i>Can you…?</i> is a pointless enquiry and the hearer looks for the request.</li>
+<li>Requesting needs: the speaker believes the hearer is able to do it.</li></ul>`},
+{h:'Directives and commissives',p:'pp. 294–298',k:`<div class="def"><b>Directive</b>: speaker tries to get the hearer to act (ordering, suggesting, requesting, forbidding, advising).<br><b>Commissive</b>: speaker commits to act (promising, offering, volunteering, undertaking, accepting).</div>
+<ul><li><b>Direct ≠ directive.</b> Direct/indirect = how; directive = what kind. “Pass the salt” is a direct directive; “Can you pass the salt?” an indirect directive.</li>
+<li>Neither: thanking, apologising, congratulating, insulting.</li>
+<li>Directives: assert or question the <b>hearer’s</b> ability (<i>You can / Can you tell callers I’m out?</i>).</li>
+<li>Commissives: assert or question the <b>speaker’s</b> ability, but only some work (<i>Can I buy you a drink?</i> = offer; not a promise; volunteering is unclear).</li></ul>`}]},
+{id:'u25',n:'Unit 25',t:'Propositions and illocutions',pg:'book pp. 303–313',c:'--p6',rows:[
+{h:'Sentence meaning vs utterance meaning',p:'p. 304',k:`<div class="def"><b>Sentence meaning</b>: what a sentence means regardless of context. <b>Utterance meaning</b>: what a speaker means by an utterance in a situation.</div>
+<ul><li>The gap is smallest when speakers are direct, largest with irony, diplomacy or politeness.</li>
+<li>Politeness is a main motive for choosing indirect illocutions.</li></ul>`},
+{h:'Propositional content of directives',p:'pp. 304–306',k:`<div class="def">The <b>propositional content</b> of a directive = a declarative describing the action required of the hearer (<i>Relax!</i> → <i>You will relax</i>).</div>
+<ul><li><b>Asserting</b> it (<i>You will…</i>) carries out the directive but is blunt.</li>
+<li><b>Questioning</b> it (<i>Will you…?</i>) is usually more polite, though not always (<i>Won’t you give up?</i> changes the act).</li></ul>`},
+{h:'Propositional content of commissives',p:'pp. 306–308',k:`<div class="def">For a commissive it is a declarative describing the action the <b>speaker</b> will perform (<i>I will…</i>).</div>
+<table><tr><th></th><th>Directives</th><th>Commissives</th></tr><tr><td>Assert content</td><td>relatively impolite</td><td>moderately polite</td></tr><tr><td>Question content</td><td>relatively polite</td><td>moderately polite, not always appropriate</td></tr></table>
+<ul><li>Commissives are done by asserting (<i>I’ll help</i>) but <b>not</b> by questioning (<i>Will I help?</i>).</li>
+<li>Propositions don’t necessarily “come before” speech acts.</li></ul>`},
+{h:'Reference, predication and illocution indicators',p:'pp. 308–311',k:`<ul><li>Most utterances use reference and predication (<i>Will you turn off the kitchen light?</i>: refers to <i>you</i> and <i>the kitchen light</i>; predicate <i>turn off</i>; future).</li>
+<li>Speaker and hearer needn’t be mentioned: <i>Thank you / Thanks a lot / Go away</i>.</li>
+<li><b>Primary illocution indicators</b> (<i>Hello, Goodbye, Hey!, Bravo, Hi, Pardon?, Eh?</i>): no proposition, no reference or predicate. They are verbal gestures, like waves and nods.</li>
+<li><i>Please</i> is special: it can sit mid-sentence and marks a request.</li></ul>`}]},
+{id:'u26',n:'Unit 26',t:'Conversational implicature',pg:'book pp. 314–326',c:'--p7',rows:[
+{h:'Entailment vs inference',p:'pp. 314–316',k:`<div class="def"><b>Inference</b>: any conclusion you’re entitled to draw. <b>Entailment</b>: if A is true, B must be true.</div>
+<ul><li>All entailments are inferences, but <b>not all inferences are entailments</b>.</li>
+<li><i>Some students came</i> does <b>not</b> entail <i>not all came</i> (some may even be all).</li>
+<li>Implicature = a reasonable inference that isn’t an entailment; it belongs to <b>utterance meaning</b>.</li></ul>`},
+{h:'Co-operative Principle and maxims',p:'pp. 316–318',k:`<div class="def"><b>Co-operative Principle</b>: be as helpful to your hearer as you can.</div>
+<table><tr><th>Maxim</th><th>Idea</th></tr><tr><td><b>Relevance</b></td><td>stay on topic</td></tr><tr><td><b>Informativeness</b></td><td>say as much as needed, no more, no less</td></tr><tr><td><b>Clarity</b></td><td>be understandable (incl. brevity, no ambiguity)</td></tr></table>
+<ul><li>Co-operative means more than truthful: a speaker can be true yet unhelpful.</li></ul>`},
+{h:'How implicature works',p:'pp. 318–323',k:`<ul><li>The hearer assumes the speaker is being co-operative, then reasons: “if Z were true, a helpful speaker would have said so.”</li>
+<li><b>Relevance</b>: <i>Mary speaks French</i> (asked about John’s daughters) ⟹ Mary is John’s daughter.</li>
+<li><b>Informativeness</b>: <i>Some came</i> ⟹ not all came.</li>
+<li><b>Clarity/brevity</b>: <i>We don’t not drink</i> ⟹ something subtler than <i>We drink</i>.</li>
+<li><i>I tried to buy salt</i> ⟹ I didn’t buy it.</li>
+<li>Comparison: ENTAILS = sentence X → sentence Y (truth). IMPLICATES = utterance of X + assumption of helpfulness → Z.</li></ul>`},
+{h:'Cancellation: implicature vs entailment',p:'pp. 323–324',k:`<div class="def">An implicature is <b>cancelled</b> when the rest of the utterance explicitly contradicts it.</div>
+<ul><li>Implicatures <b>can</b> be cancelled without contradiction: <i>I tried to buy salt, and in fact I succeeded</i>; <i>Some, in fact all, of my friends…</i></li>
+<li>Entailments <b>cannot</b>: <i>I killed Cock Robin and he didn’t die</i> is a contradiction.</li>
+<li>Implicatures are therefore non-truth-conditional inferences (Grice).</li></ul>`}]}
 ];
 const X={
-u9:[
-[`<b>Entry test (p. 93).</b> (1) Which are two-place predicates: <i>below, smother, sleep, come, annihilate, vanish, afraid (of)</i>? (2) Place <i>referent, extension, prototype</i> in the chart (thing referred to on one occasion / set of things the predicate could refer to / thing typically referred to).`,
-`<b>Intro (pp. 93–94).</b> Yes/No: (1) Ever said “it depends what you mean by X”? (2) Ever argued over a fact, then found a key word meant something else to the other person? (3) Once meaning is agreed, can the factual question usually be answered? (4) If two people agree on all word meanings, are remaining disagreements about fact? (5) If we agreed on no meanings, could a factual disagreement even be stated?`,
-`<b>Stuck conversations (pp. 94–95).</b> Write the meaning convention speaker B ignores. (1) A: “An animal on the clothes pole… a cat.” B: “How do you know it was an animal?” (2) B: “My neighbour’s child is an adult… still a child.” (3) B: “I killed Ben’s parrot… it’s not dead.”`],
-[`<b>T / F / D (p. 95–96).</b> (a) Cats are animals (b) Bachelors are unmarried (c) Cats never live more than 20 years (d) Bachelors cannot form lasting relationships (e) Cats are not vegetables (f) Bachelors are male (g) No cat likes to bathe (h) Bachelors are lonely. Which could ANY speaker judge? Which are true by sense? Which depend on facts?`,
-`<b>A or S (p. 96).</b> (1) John’s brother is nine years old (2) John’s nine-year-old brother is a boy (3) Sam’s wife is married (4) Sam’s wife is not German (5) My watch is slow (6) My watch is a device for telling the time`,
-`<b>A, S or C (p. 97).</b> (1) That girl is her own mother’s mother (2) The boy is his own father’s son (3) Alice is Ken’s sister (4) Some typewriters are dusty (5) If it breaks, it breaks (6) John killed Bill, who remained alive for many years after`,
-`<b><i>Man / human</i> (p. 98).</b> Yes/No: (1) Does the analyticity of <i>That man is human</i> depend on a relation between <i>man</i> and <i>human</i>? (2) Choose: sense of <i>man</i> includes / is included in / is identical to that of <i>human</i>. (3) Does this relation hold between <i>man</i> and <i>tall</i>? (4) Does its absence explain why <i>This man is tall</i> is not analytic?`,
-`<b>SG Q2 (p. 103).</b> If <i>John is a bachelor</i> is true, are these true or false: John is male / unmarried / human / adult?`,
-`<b>SG Q3–Q7 (p. 104).</b> Analytic, synthetic or contradiction? (explain unclear ones) 3: All bachelors are (a) unmarried (b) happy (c) married. 4: All misers are (a) stingy (b) rich (c) waste money (d) miserable. 5: (a) All carnivores eat meat (b) All mammals produce live young. 6: (a) My unmarried sister is married to a bachelor (b) This stool has a broken back. 7: Kings are (a) monarchs (b) male (c) fathers; (d) George Washington was the first president (e) Witches are wicked (f) My brother is an only child (g) Puppies are human.`,
-`<b>SG Q8.</b> Explain why synthetic sentences are potentially informative whereas analytic sentences and contradictions are not.`],
-[`<b>Necessary / sufficient (p. 99).</b> Yes/No: (1) <i>three-dimensional object</i> necessary for <i>sphere</i>? (2) …for <i>circle</i>? (3) <i>3-D and circular in cross-section</i> sufficient for <i>sphere</i>? (4) <i>3-D with all surface points equidistant from one point</i> sufficient? (5) <i>male</i> necessary for <i>bachelor</i>? (6) <i>adult, male, human, unmarried</i> sufficient for <i>bachelor</i>?`,
-`<b>Adequate definitions? (p. 100).</b> (1) father = male parent (2) wife = female spouse (3) grandfather = parent’s father (4) hexagon = five-sided plane figure`,
-`<b><i>Game</i> (p. 100).</b> For each dictionary definition give (a) a game it does not cover, (b) a non-game it covers. (1) “An amusement or diversion” (2) “A contest, physical or mental, according to set rules, undertaken for amusement or for a stake”`,
-`<b>Yes/No (p. 101).</b> (1) Is <i>activity</i> necessary for <i>game</i>? (2) Is <i>game</i> necessary for <i>tennis</i>? (3) Is <i>chess</i> sufficient for <i>game</i>? (4) Is <i>flower</i> necessary for <i>rose</i>?`,
-`<b>SG Q9.</b> Give necessary conditions for: table, car, sister, teacher.`,
-`<b>SG Q10.</b> Can a necessary and sufficient set fully characterise <i>mother</i>? Try two sets, then explain why they fail (birth, surrogate, step, adoptive, foster, genetic mother…).`],
-[`<b>Stereotypes (p. 102).</b> Give (1) four features for <i>elephant</i> (nothing from its sense) (2) two for <i>mother</i> (3) four for <i>cup</i> (4) four for <i>building</i>.`,
-`<b>SG Q11.</b> Difference between prototype and stereotype (semantic feature)?`,
-`<b>SG Q1 (p. 103).</b> Explain in your own words: sense, analytic, synthetic, contradiction, necessary condition, sufficient set, sense properties of sentences, stereotype.`]
+u2:[
+[`<b>Utterance? (p. 16).</b> Yes/No: (1) ‘Hello’ (2) ‘Not much’ (3) a long passage about utterances (4) ‘Pxgotmgt’ (5) ‘Schplotzenpflaaaaaaargh!’`,
+`<b>U or S (p. 17).</b> (a) ‘The train now arriving at platform one is the 11.15 from King’s Cross’ (b) <i>The pelican ignores the linguist</i>`,
+`<b>Notation (p. 18).</b> What is wrong? (a) John announced <i>Mary’s here</i> in his squeakiest voice (b) ‘Mary thought how nice John was’`,
+`<b>SG Q3.</b> State the conventions that distinguish a sentence from an utterance, with one illustration of each.`],
+[`<b>Macbeth (p. 17).</b> Yes/No: (1) Do all authentic performances begin with the same sentence? (2) …the same utterance? (3) Time and place of a sentence? (4) …of an utterance? (5) A loud sentence? (6) A slow utterance?`,
+`<b>Language (p. 18).</b> Does it make sense to ask what language a sentence belongs to? Which language: <i>Le jour de gloire est arrivé</i>; <i>Alle Menschen sprechen eine Sprache</i>?`,
+`<b>Whole sentences? S/NS (p. 19).</b> (1) ‘John’ (2) ‘Who is there?’ (3) ‘Mine’ (4) ‘It’s mine’ (5) ‘Where shall I…?’`,
+`<b>Complete the fragment (pp. 19–20).</b> Write the full sentence: (1) Magnus: ‘When did Goethe die?’ Fred: ‘In 1832’ (2) Hostess: ‘Tea or coffee?’ Guest: ‘Coffee, please’ (3) ‘Who won Waterloo?’ ‘Wellington’`,
+`<b>SG Q2.</b> Is semantics concerned only with complete sentences? Explain.`],
+[`<b>Same proposition? (p. 20).</b> Could one be true and the other false? (1) Harry took out the garbage / took the garbage out (2) John gave Mary a book / Mary was given a book by John (3) Isobel loves Tony / Tony loves Isobel (4) George danced with Ethel / didn’t dance with Ethel (5) Dr Findlay killed Janet / caused Janet to die`,
+`<b>Facts (p. 21).</b> Yes/No: (1) Is it a fact there are lions in Africa? (2) Is that proposition true? (3) Is it a fact that Arkansas is uninhabited? (4) Is that proposition true?`,
+`<b>Entertaining propositions (p. 21).</b> (1) John wonders whether Alice is deceiving him: does he have that proposition in mind? (2) ‘If Mary came to the party, Phyllis must have been upset’ (3) ‘Was your father in the Navy?’ (4–5) Odd? <i>Pamela considered the fact / the proposition that her mother was alive and realized it could not possibly be true.</i>`,
+`<b>Asserted? (p. 22).</b> (1) Any proposition asserted? (a) ‘Have you seen my toothbrush?’ (b) ‘Get out of here this minute!’ (c) ‘I’m afraid I’ll have to ask you to leave’ (2) Same propositional content? (a) Go away, will you? / You will go away (b) Pigs might fly / I’m a Dutchman (c) I am an idiot / Am I an idiot?`,
+`<b>SG Q4.</b> Same or different propositions: (a) Mary read the book / The book was read by Mary (b) Fred took back the book / took the book back (c) The cat chased the rat / The cat was chased by the rat (d) The chef cooked the meal / had the meal cooked (e) Hondas are easy to fix / It’s easy to fix Hondas`,
+`<b>SG Q5.</b> Explain: when a speaker utters a simple declarative he asserts the proposition; with an interrogative or imperative he can mention it without asserting its truth.`,
+`<b>SG Q6.</b> Asserted or not? (a) John left yesterday (b) Did John leave yesterday? (c) Can John leave this afternoon? (d) John, get out of here (e) John!`,
+`<b>SG Q7.</b> Same propositional content? If so, name it: (a) Can John have some cake? / John has some cake (b) Take out the garbage / You will take out the garbage (c) Can you pass the salt? / The salt shaker is nearly empty`],
+[`<b>Chart (p. 23).</b> Mark ✔/✘ for utterances, sentences, propositions: loud or quiet; grammatical or not; true or false; in a regional accent; in a particular language. Then: can the same proposition be expressed by different sentences? Can one sentence be realised by different utterances?`,
+`<b>SG Q8.</b> Utterances can be loud, accented, in a language. What other characteristics can utterances have?`,
+`<b>SG Q1.</b> Explain: sentence, utterance, proposition, declarative, interrogative, imperative sentence.`]
 ],
-u10:[
-[`<b>Entry test (p. 105).</b> (1) In “I didn’t mean you, I meant Patrick” does <i>mean</i> show sense or reference? (2) In “<i>ochlocracy</i> means government by the mob”? (3) Pick the right account of sense. (4) A/S/C: (a) John is simultaneously a man and not a human being (b) Mussolini was an Italian (c) Every female dog is a bitch.`,
-`<b>Same sense? (p. 106).</b> Yes/No: (1) conceal/hide the evidence (2) purchase/buy a coat (3) tomatoes large/ripe (4) a loose/short definition (5) profound/deep sympathy (6) wide/broad street`,
-`<b>Same (S) or different (D) (p. 107).</b> (1) fall/autumn (2) freedom/liberty (3) boot/trunk of the car (4) house/apartment (5) wound in head/guts (6) bloke/chap`,
-`<b>Shared senses (pp. 107–108).</b> For each pair write (a) a sentence where both fit, (b) one where only one fits: (2) ripe/mature (3) broad/wide (4) earth/soil (5) side/edge.`,
-`<b>SG Q2.</b> Is it easier to learn words one by one or as a system of sense relations? Explain.`,
-`<b>SG Q3.</b> What is synonymy? Why is it hard to define? Does true synonymy exist? Give examples.`,
-`<b>SG Q4.</b> Which capitalised pairs share a sense? (a) sleeps on the SOFA/COUCH (b) BIG/LARGE family (c) horse TROTTED/RAN (d) table SMOOTH/FLAT (e) HIGH/TALL building (f) road FLAT/SLIPPERY`,
-`<b>SG Q5.</b> For each pair give an interchangeable sentence and one non-interchangeable use: small/little, hard/difficult, long/extended, lady/woman, cheap/inexpensive, bright/well-lit, sad/dejected, rob/steal, and your pairs from Q4.`,
-`<b>SG Q6.</b> Find milder euphemisms for: war, crazy, damn, fired from a job, blind, toilet, poor, crippled, stupid (+ extra examples).`,
-`<b>SG Q7.</b> Complete neutral / positive / negative sets (e.g. careful: scrupulous / keep a sharp eye on): save money, reserved, levelheaded, inquisitive, lagging, laugh, talk, old, immature.`],
-[`<b>Paraphrase? P / NP (p. 109).</b> (1) John is the parent of James / James is the child of John (2) …parent of James / James is the parent of John (3) My father owns this car / This car belongs to my father (4) The fly was on the wall / The wall was under the fly (5) Some countries have no coastline / Not all countries have a coastline (6) Fred sent Mary a new book / …a new book to Mary (7) Jerry took out the garbage / took the garbage out`,
-`<b>Same entailments? (p. 113).</b> Yes/No: (1) No one has led a perfect life / Someone has led a perfect life (2) We’ve just bought a dog / …bought something (3) The house was concealed / hidden by the trees (4) I ran to the house / I went to the house (5) It is hard to lasso elephants / Elephants are hard to lasso`,
-`<b>SG Q8.</b> What is a paraphrase? How do synonymy and paraphrase differ?`,
-`<b>SG Q9.</b> Give as many paraphrases as you can: (a) I gave the book to my friend (b) Your child took out the garbage (c) It is likely that Fred will win the race (d) John is easy to please (e) The sales clerk received the money from me (f) Some students have a job`],
-[`<b>Add hyponyms (p. 110).</b> pig (sow, …), tree (beech, …), virtue (honesty, …), emotion (fear, …), strike (transitive verb), pleasant.`,
-`<b>More specific (p. 111).</b> (a) “A man, 5 ft 8, black hair, moustache, beige duffle coat, blue jeans…” vs (b) “A man in a duffle coat”. Which is more specific? gives more information? describes more men? Does more information increase or reduce the range described?`,
-`<b>SG Q10.</b> What is hyponymy? What is a taxonomy?`,
-`<b>SG Q11.</b> Build a taxonomy (superordinate, hyponyms, co-hyponyms; note problems): (a) hammer, screwdriver, wrench, awl, tool, pliers (b) carpenter, electrician, craftsman, plumber (c) mammal, human, animal, amphibian, reptile, frog, snake (d) shatter, crack, break, smash, fracture (e) man, woman, husband, bachelor, wife, human, widow. Other fields using taxonomies?`,
-`<b>SG Q12–13.</b> Explain why hyponymy involves entailment. Give one sentence each entails and does NOT entail: (a) John is a bachelor (b) John is a widower (c) Mary is divorced (d) This is a tulip`],
-[`<b>Entailment C / I (p. 112).</b> (1) John cooked an egg ⊨ John boiled an egg (2) John boiled an egg ⊨ John cooked an egg (3) I saw a boy ⊨ I saw a person (4) John stole a car ⊨ John took a car (5) His speech disturbed me ⊨ His speech deeply disturbed me`,
-`<b>Summary chart (p. 113).</b> Place entailment, paraphrase, hyponymy, synonymy: one-way vs two-way × sentences vs words.`,
-`<b>Columns (pp. 113–114).</b> (1) How are tulip/flower, sheep/animal, steal/take, square/rectangular related? (2) How are the sentences built from them (Henry was chewing a tulip / a flower…) related?`,
-`<b>SG Q14.</b> Hyponymy is to ____ as synonymy is to ____.`],
-[`<b>The rule (p. 114).</b> Which of (a), (b), (c) states the Basic Rule of Sense Inclusion correctly? (c: X hyponym of Y, so A entails B; a and b reverse it.) Explain why.`,
-`<b>Negatives (p. 115).</b> Relation between “Henry was not chewing a tulip / …a flower”, “Denis didn’t get savaged by a sheep / an animal”, etc.? Finish the rule for negative sentences.`,
-`<b><i>All</i> (p. 115).</b> Relation between “Henry chewed up all my tulips / flowers”? What qualification is needed?`,
-`<b>Gradable words (p. 116).</b> Entailments between: John saw a big mouse / big animal; A tall pygmy / tall person; a small bus / small vehicle; an expensive sandwich / expensive meal?`,
-`<b>SG Q15–17.</b> (15) What does the rule say about “Mary bought a house / a building”? (16) Why does it fail for “did not buy a house / a building” and “bought all the houses / all the buildings”; how must it change? (17) Any entailment between “Mary bought a big house / a big building”?`,
-`<b>SG Q1.</b> Explain: synonymy, paraphrase, hyponymy, superordinate, Basic Rule, sense relations, intension, symmetrical hyponymy, entailment, transitive relation, co-hyponyms.`]
+u21:[
+[`<b>Entry test (p. 260).</b> (1) Fred and Jack both say ‘How are you today?’: same utterance? (2) How many sentences? (3) Can an utterance’s exact time/date/place be given? (4) Is a sentence an event? (5) Does <i>the man</i> in an out-of-context sentence have a referent? (6) Does ‘Elvis is great’ involve referring?`,
+`<b>Describe only? (p. 261).</b> Is the main purpose to describe a state of affairs? (1) ‘There is a wasp in your left ear’ (2) ‘Someone has broken the space-bar on my typewriter’ (3) ‘This gun is loaded’ (4) ‘You are a fool’ (5) ‘I love you’`,
+`<b>Purposes (pp. 261–262).</b> Give one or two purposes for utterances (2)–(5) above (example for (1): to warn the hearer of being stung).`,
+`<b><i>Fish on the table</i> (p. 262).</b> Could <i>There’s a piece of fish on the table</i> be used to (1) complain to a waiter (2) warn a spouse about the cat (3) reassure a spouse about lunch (4) incriminate a child? (5) Do sentences generally match single acts?`,
+`<b>Gestures (p. 263).</b> Can you (1) congratulate with a pat/hug (2) with ‘Well done’ (3) bid by nodding (4) by saying ‘Eleven pounds’ (5) promise by a nod (6) promise with ‘I promise…’?`,
+`<b>SG Q2–Q3.</b> Explain why actions and words aren’t entirely distinct, with an example. What does “actions can be performed with words” mean, and what are such acts called?`,
+`<b>SG Q4–Q5.</b> For each, give one or two speaker purposes and explain how it shows the Descriptive Fallacy; then name the kinds of acts (warning, requesting, complaining…): (a) ‘The car is dirty.’ (b) ‘Is it right to allow skateboarding on our sidewalks?’ (c) ‘Look at the mess you just made!’ (d) ‘Some of the pages have been torn out.’`],
+[`<b>Warning (pp. 263–264).</b> Yes/No: ‘I warn you not to come any closer’: (1) does saying it perform a warning? (2) does it describe one? (3) is it performative? Sam: ‘I admit that I took 50p’: (4) performs admitting? (5) describes it? (6) performative? ‘I’m trying to get this box open with a screwdriver’: (7) is it an act of trying? (8) performative?`,
+`<b>P or C (p. 264).</b> (1) ‘I name this ship Hibernia’ (2) ‘I believe in the dictatorship of the Proletariat’ (3) ‘I admit I was hasty’ (4) ‘I think I was wrong’ (5) ‘I hereby inform you that you are sacked’ (6) ‘I give you supper every night’`,
+`<b>SG Q6.</b> Performative or constative? If performative, give the act performed and the act described: (a) ‘I order you to pay the bill.’ (b) ‘I pronounce you man and wife.’ (c) ‘I promise to drop by tomorrow.’ (d) ‘The minister pronounced them man and wife.’ (e) ‘I promised to drop by tomorrow.’ (f) ‘I sweep the floor every Tuesday.’ (g) ‘I believe you were wrong.’`,
+`<b>SG Q10.</b> Why do we call <i>utterances</i> performative rather than sentences or propositions?`],
+[`<b>Performative verbs? (p. 265).</b> (1) apologize (2) authorize (3) argue (4) condemn (5) squeal. Then give three or more performative verbs from public ceremonies.`,
+`<b>Exceptions (p. 266).</b> Underline those with a non-1st-person-singular subject: (1) ‘You are hereby forbidden to leave this room’ (2) ‘All passengers on flight forty-seven are requested to proceed to gate ten’ (3) ‘I suggest that you see a psychiatrist’ (4) ‘This ship is called Titanic’ (5) ‘We thank you for the compliment’`,
+`<b>Hereby (p. 266).</b> Can <i>hereby</i> be inserted? (1) ‘I ( ) give notice that I will lock these doors in sixty seconds’ (2) ‘Listeners are ( ) reminded…’ (3) ‘It ( ) gives me great pleasure to open this building’ (4) ‘I ( ) warn you not to talk to my sister again’ (5) ‘I ( ) believe in God the Father Almighty’`,
+`<b>Odd / not odd (p. 267).</b> (1) I hereby warn you that you will fail (2) They hereby warn her that she will fail (3) I hereby promised him… (4) The management hereby warn customers… (5) Spitting is hereby forbidden (6) I hereby sing`,
+`<b>SG Q7.</b> Which are performative verbs (use <i>hereby</i>)? Use each as a performative, then add three more: declare, warn, think, promise, write, approve, remind, consider.`,
+`<b>SG Q8.</b> What conventions do performative verbs follow? Exceptions? Examples.`,
+`<b>SG Q9.</b> Which are performative? Which are exceptions to the conventions, and why? (a) Students are asked to keep noise to a minimum. (b) You are hereby allowed to enter the vault. (c) You must enter quietly. (d) We apologize for our mistake. (e) I admit that I made a mistake. (f) The text was written by two authors. (g) Wearing hats inside is forbidden.`,
+`<b>SG Q1.</b> Explain: speech acts, act of referring, act of assertion, descriptive fallacy, performative utterance, constative utterance, performative verb.`]
 ],
-u11:[
-[`<b>Entry test (p. 120).</b> (1) Analyticity is a sense relation/property of sentences/predicates? (2) <i>John is older than himself</i>: A/S/C? (3) <i>I detest semantics</i> vs <i>I am not fond of semantics</i>? (4) Which statement is correct? (5) Synonymy : ? :: hyponymy : ?`,
-`<b>Opposites (p. 121).</b> Quick opposite of: hot, thick, buy, lend, male, dead, lunch, liquid.`,
-`<b>Binary antonyms? (p. 122).</b> (1) chalk–cheese (2) same–different (3) copper–tin (4) dead–alive (5) married–unmarried (6) love–hate`,
-`<b>Four-way charts (p. 122).</b> Fill: man, boy, woman, girl (male/female × adult/non-adult); bachelor, spinster, husband, wife (male/female × married/unmarried). Is <i>girl</i> the antonym of <i>man</i>? <i>wife</i> of <i>bachelor</i>?`,
-`<b>Converses? (p. 123).</b> (1) below–above (2) grandparent–grandchild (3) love–hate (4) conceal–reveal (5) greater than–less than (6) own–belong to. Also: if John bought a car from Fred, did Fred sell it to John? Are buy/sell, borrow/lend, give/take, come/go converses?`,
-`<b>Systems (pp. 124–125).</b> (1–2) system and size for Spring/Summer (3–4) for solid/gas (5) a seven-member system (6) four-member systems. How many colour words, plant names, metal names? Three more open-ended systems.`,
-`<b>Gradable? (pp. 125–126).</b> Gradable antonyms? tall–short, long–short, clever–stupid, top–bottom, love–hate. Test with <i>very/how?</i>: near, cheap, beautiful, electrical, triangular.`,
-`<b>Classify B / M / C / G (p. 126).</b> (1) cat–dog (2) easy–difficult (3) good–bad (4) better than–worse than (5) deciduous–evergreen (6) pass–fail (7) urban–rural`,
-`<b>SG Q2–Q3.</b> (2) Why is oppositeness not simple? What do two words need to be antonyms? (3) Binary antonyms? wood/metal, big/small, awake/asleep, honest/dishonest, happy/sad, give/receive, present/absent, in/out`,
-`<b>SG Q4–Q5.</b> (4) Think of more multiple-incompatibility systems. (5) Type of each: high/low, punch/slap, husband/wife, higher/lower, pregnant/not pregnant, legal/illegal, lessor/lessee, expensive/cheap, table/chair, parent/offspring`],
-[`<b>Contradictories? (p. 127).</b> (1) John murdered Bill / Bill was murdered by John (2) John murdered Bill / John did not kill Bill (3) Bill died / James can’t swim (4) Mary is Ann’s parent / child (5) Room 404 is below / above this one (6) This doorhandle is brass / plastic`,
-`<b>Statement A (pp. 127–128).</b> Do these conform (yes/no)? (1) This cat is male / female (2) John hates / loves Californians (3) This mouse is dead / alive (4) John owns three male / female cats (5) Some people love / hate Californians (6) I found a dead / live mouse in the shower`,
-`<b>SG Q6.</b> Difference between a contradiction and contradictoriness?`,
-`<b>SG Q7–Q9.</b> (7) Contradictories? (a) Max baked the cake / The cake was baked by Max (b) Max is Sam’s father / child (c) begins at 9:45 a.m. / 8:45 p.m. (d) Jane died / Jane is still alive. (8) Show each pair that contradicts entails the negation of the other. (9) Give your own pair that does and one that does NOT contradict.`],
-[`<b>Two paraphrases (pp. 128–129).</b> (1) The chicken is ready to eat (2) Visiting relatives can be boring (3) They passed the port at midnight (4) The thing that bothered Bill was crouching under the table (5) The captain corrected the list`,
-`<b>Ambiguous words (pp. 129–130).</b> Give two non-synonymous synonyms: bust, plane, crop, pen, sage.`,
-`<b>SG Q10.</b> Disambiguate: (a) Climbing plants can look strange (b) Jane waited by the bank (c) They are moving sidewalks (d) The English history teacher knows a lot (e) The minister married my sister (f) She’s selling synthetic buffalo hides (g) The long drill was boring (h) The boy saw the man with a telescope (i) He gave me a punch (j) The grass was very expensive`,
-`<b>SG Q11.</b> Which sentences in Q10 are structurally ambiguous, which lexically?`,
-`<b>Brackets (p. 136).</b> Show the two readings of <i>old men and women</i> with square brackets.`],
-[`<b>Relatedness (p. 131).</b> What do the two senses share? (2) cup (3) guard (4) ceiling (5) Earth/earth (6) drive`,
-`<b>H or P? (p. 132).</b> (1) bark (2) fork (3) tail (4) steer (5) lip (6) punch`,
-`<b>Two sentences (p. 133).</b> For each word write two sentences showing distinct senses: rock, hard, file. Then give two parts of speech: sack, fast, flat.`,
-`<b>SG Q12.</b> Common senses and how they relate: iron, conductor, eye, face, foot, around, flight, go, hand, + your own.`,
-`<b>SG Q13.</b> More senses of <i>run</i>; find the most basic one and how the others derive from it.`,
-`<b>SG Q14.</b> Why is the homonymy/polysemy line hard to draw? Example; why does it matter to lexicographers?`,
-`<b>SG Q15.</b> How are the senses of <i>over</i> related? (lamp over the table, painting over the couch, walked over the log, tablecloth over the table, flew over the city, live over the river, movie is over, hands over her face, soldiers all over the field, spider all over the wall) + your own.`],
-[`<b>Statements A–D (pp. 133–134).</b> Which statement about ambiguous words and ambiguous sentences is correct? Say why the others fail.`,
-`<b>Ambiguous or not? (p. 134).</b> (a) A KIND young man helped me to CROSS the road (b) A pike is a KIND of fish (c) I’m very CROSS with you. Which two statements do these eliminate?`,
-`<b>Words vs sentence (pp. 134–135).</b> For each: (a) contains an ambiguous word? (b) sentence ambiguous? (1) I observed John in the garden (2) We had to decide on the bus (3) Fred said that he would pay me on Thursday. Which statement do they eliminate?`,
-`<b>Chart (p. 135).</b> Place in the 2×2 chart: (1) Semantics is a subdiscipline of Linguistics (2) Semantics is a branch of the study of language (3) John sawed a rotten branch off the ash tree (4) The drunken visitor rolled up the carpet (5) Cinderella watched the colourful ball`,
-`<b>SG Q16–Q17.</b> Your own examples: a sentence WITH ambiguous word(s) that is (a) unambiguous (b) ambiguous; a sentence with NO ambiguous words that is (a) unambiguous (b) ambiguous.`,
-`<b>SG Q18.</b> Which senses of <i>punch</i> fit “I punched the paper but I didn’t punch the paper”? Use the test to show <i>pig</i> is ambiguous.`,
-`<b>SG Q1.</b> Explain: binary antonymy, converses, multiple incompatibility, gradable antonyms, contradictoriness, lexical vs structural ambiguity, homonymy, polysemy, referential versatility, vagueness.`]
+u22:[
+[`<b>Entry test (p. 269).</b> (1) Which acts can be performed with language: kicking, asserting, warning, promising, running, referring, insulting? (2) Pick the correct statement about acts done linguistically/non-linguistically. (3) Can one sentence perform different acts on different occasions? (4) <i>I hereby command you to teach first-year Semantics</i>: P, C or N?`,
+`<b>Other sentence types (p. 270).</b> Could (1) ‘Don’t come a step nearer!’ be warning (2) ‘Get lost’ dismissing (3) ‘Why don’t you try looking in Woolworths?’ a suggestion (4) ‘Do you think I’m an idiot?’ rejecting a suggestion? (5) Which act typifies interrogatives? (6) imperatives?`,
+`<b>Type and act (p. 271).</b> Name the sentence type and main act (asserting/asking/ordering): (2) ‘Is it right to condone thuggery?’ (3) Duke to butler: ‘It’s cold in here, Hives’ (4) ‘My skirt is caught on the barbed wire’ (5) Biology teacher: ‘Note that the female cell has two X-shaped chromosomes’ (6) Mother: ‘Look at the mess you’ve made under your chair’`,
+`<b>SG Q2–Q4.</b> What acts do declaratives, interrogatives and imperatives typically perform? Give the sentence type and act: (a) Father to son: ‘The car is dirty.’ (b) Irate citizen: ‘Is it right to allow skateboarding on our sidewalks?’ (c) Mother to child: ‘Look at the mess you just made!’ (d) ‘Some of my papers have blown away.’ (e) Photographer: ‘Stand right there and say cheese!’ (f) ‘What is the correct answer to question 2?’ (g) ‘I had trouble with question 2.’ (h) ‘Question 2 has not yet been answered.’ What principle do these show?`],
+[`<b>Perlocutionary effects (pp. 272–273).</b> Give two possible effects: (2) Lecturer: ‘You’ll find the book on Swahili infinitives quite fascinating’ (3) Child: ‘Miss, Billy just swore at me’ (4) Chess player: ‘I just made a bad move’ (5) Policeman: ‘Good evening, Sir. Do you live around here?’`,
+`<b>Name the illocution (pp. 273–274).</b> (6) ‘Would you like a cup of coffee?’ (7) ‘After you’ (8) ‘I’m awfully sorry I wasn’t at the meeting’ (9) ‘You can play outside for half an hour’ (10) ‘Good evening’ (11) ‘Good night’`,
+`<b>Illocution and perlocution (p. 274).</b> State the illocution of utterances (2)–(5) on p. 272; then suggest a perlocution for (6)–(11), starting “Causing the hearer to…”.`,
+`<b>Illocution sequences (pp. 275–276).</b> Appropriate sequence? (1) greeting–greeting (2) accusation–denial (3) greeting–denial (4) protest–apology (5) congratulation–apology (6) compliment–leavetaking`,
+`<b>Intended and controlled? (p. 276).</b> For ‘Would you like a cup of coffee?’ (offering): is the illocution (1) intended (3) evident at once (5) in the speaker’s full control? Same questions for the perlocution (2, 4, 6).`,
+`<b>I or P (p. 277).</b> (1) distracting someone (2) claiming (3) denying (4) hurting someone (5) predicting (6) mocking`,
+`<b>SG Q5.</b> Explain the difference between perlocutionary and illocutionary acts.`,
+`<b>SG Q6.</b> Perlocutionary effects of Q3’s utterances, and of the following; must they follow necessarily or are they accidental? (a) ‘I’m afraid you’ll have to move on.’ (b) ‘It’s time for bed now.’ (c) ‘You’re going to flunk math.’ (d) ‘You have only 3 minutes to live.’ (e) ‘I’ll have to replace the engine.’ (f) ‘There’s nothing wrong with your car, so no charge.’ (g) ‘This coat costs £900.’ (h) ‘You just won £5,000,000!’`,
+`<b>SG Q7–Q8.</b> Illocution of: (a) ‘Could you pass the salt?’ (would ‘Yes’ be appropriate?) (b) ‘I’m afraid the cake didn’t turn out too well.’ (c) ‘What a despicable movie!’ (d) ‘I’ve had enough to drink for now.’ (e) ‘But there are too many books to read in this class!’ (f) ‘You have written a beautiful critique.’ (g) ‘I don’t see any way out of this trap, Darth Vader.’ (h) ‘Hi, how are things going?’ Then give the illocutions of Q6’s utterances and some perlocutions for Q7’s.`,
+`<b>SG Q10.</b> Illocutionary (I) or perlocutionary (P)? (a) persuading (b) bothering (c) apologizing (d) upsetting (e) accosting (f) irritating (g) pleasing (h) protesting (i) helping (j) impressing`],
+[`<b>The parrot (p. 278).</b> A parrot says ‘Fire’. Is there (1) a phonic act (2) a propositional act (3) an illocutionary act (4) a perlocutionary act?`,
+`<b>SG Q9.</b> Appropriate sequences? If so, write an utterance pair: (a) offering–declining (b) praising–thanking (c) congratulation–toasting (d) congratulation–declining (e) accosting–condoling (f) accusing–admitting (g) leavetaking–mocking (h) deploring–agreeing`,
+`<b>SG Q11.</b> Why do semanticists concentrate on illocutionary rather than perlocutionary acts?`,
+`<b>SG Q1.</b> Explain: declarative/interrogative/imperative sentence, perlocutionary act, illocutionary act, phonic act, propositional act.`]
 ],
-u27:[
-[`<b>Idiom senses (pp. 328–329).</b> For each give (a) literal and idiomatic sense, (b) a context for each: (1) The people let their hair down (2) We hauled them over the coals (3) He put his foot in his mouth`,
-`<b>SG Q2 (pp. 341–342).</b> For each: explain the literal anomaly, the non-literal meaning, and the isolated metaphor (or how far it is compositional). (a) done: snake in the grass (b) pulled my leg (c) painted the town red (d) kicked the bucket (e) up the creek (f) bee in her bonnet (g) sold me down the river (h) I’ll eat my hat (i) throw his weight around (j) Bite your tongue (k) a piece of my mind (l) hit it off (m) Eat your heart out (n) Jack is a pig (o) let the cat out of the bag (p) took the bull by the horns (q) spilled the beans`],
-[`<b>Anomaly + meaning (p. 330).</b> (1) Frank is a snake in the grass (2) Jane lives in a cottage at the foot of the mountain (3) Sam is a pig (4) Marie is sitting at the head of the table`,
-`<b>SG Q1.</b> Explain: literal vs non-literal, idiom, compositional, metaphor, isolated metaphor, source/target domain.`],
-[`<b>Name the structural metaphor (pp. 333–334).</b> (1) come a long way together; different paths; go far in life; crossroads (2) Stop wasting my time; save time; cost us two hours; spends too much time (3) put in her two cents; rich in ideas; treasure trove of ideas; wealth of new ideas`,
-`<b>Ideas (pp. 334–335).</b> (1) gave birth to a new way of thinking; father of modern biology; brainchild; spawned; died off (2) died on the vine; come to fruition; offshoot; many branches; plant a novel idea`,
-`<b>UP metaphors (p. 335).</b> Name each: (1) time to wake up (2) peak of health (3) on top of the situation (4) number going up (5) lofty position (6) high-quality work (7) high standards`,
-`<b>SG Q3.</b> Find the metaphor and add examples. A: foundation for your theory; needs more support; fall apart; collapsed; firm foundation. B: bad taste in my mouth; half-baked; digest; stewed; sink your teeth into. C: crazy about him; out of her mind; went mad; wild about; drove insane. D: odds are against me; play my cards right; chips are down; ace in the hole; toss up.`,
-`<b>SG Q4.</b> Write sentences for: THE MIND IS A MACHINE; LOVE IS A PHYSICAL FORCE; LOVE IS A (MEDICAL) PATIENT; LOVE IS WAR; LIFE IS A CONTAINER.`,
-`<b>SG Q5.</b> Find one or two more source domains for IDEAS with examples.`,
-`<b>SG Q6–Q7.</b> Add examples for: HEALTH, CONTROL/FORCE, MORE, HAPPY, GOOD, VIRTUE, HIGH STATUS IS UP. Then give a DOWN counterpart for each (e.g. come down with the flu).`,
-`<b>SG Q8–Q9.</b> (8) Why are positive notions associated with UP? (9) What metaphor and experiential basis lie behind <i>The answer to that question is up in the air</i>?`],
-[`<b>Referring, quantifying… (p. 337).</b> Which function? (1) John set out to seek his fame and fortune (2) His fear of flying is getting better (3) Mary has a lot of hostility toward her brother (4) her suggestion was a bad idea (5) His lack of moral fibre makes him weak`,
-`<b>Containers (p. 337).</b> Explain the container metaphor: (1) many runners in the race (2) got into car racing (3) in love (4) fell into a deep depression`,
-`<b>Personification (p. 338).</b> Explain what is personified: That theory explains everything; life has cheated me; Cancer caught up with him.`,
-`<b>SG Q10.</b> Which function? (a) the intensity with which she worked (b) out of compassion for the poor (c) too much hatred in the world (d) looking forward to finding a solution (e) the brutality of aggression is a major factor (f) working toward peace`],
-[`<b>Explain the metonymy (p. 338).</b> (1) We enjoy watching Hitchcock more than Spielberg (2) The Times asked a pertinent question (3) The White House refused to answer`,
-`<b>Match the type (p. 339).</b> (1) Watergate was an important scandal (2) needs some more hands (3) The buses are on strike (4) Hollywood keeps putting out mediocre movies (5) bought an expensive Picasso (6) Hitler conquered Poland (7) The Army needs many new soldiers (8) just another pretty face`,
-`<b>SG Q11.</b> Three more sentences for each: PLACE FOR EVENT, PART FOR WHOLE, OBJECT USED FOR USER, PLACE FOR INSTITUTION, PRODUCER FOR PRODUCT, CONTROLLER FOR CONTROLLED, INSTITUTION FOR PEOPLE RESPONSIBLE, and another type of your own.`,
-`<b>SG Q12.</b> Which metonymy? A: fill the car with gas; use the bathroom; China won the championship. B: The pot is boiling; Room 44 needs more towels; The bus in front of us decided to turn left.`]
+u23:[
+[`<b>Entry test (p. 281).</b> (1) Name three performative verbs. (2) Complete: a performative utterance is one that ____ some act and ____ that act. (3) Sentence type and illocution: (a) ‘Is that parrot expensive?’ (b) ‘I don’t want to hear noise at the back of the class’ (c) ‘Watch the step’ (helping a blind man) (d) ‘Do you take me for a fool?’`,
+`<b>Choose the two correct conditions (pp. 282–283).</b> For each act four conditions are given in the book: promising, apologizing, greeting, naming, protesting. Which two are correct in each, and why are the others wrong?`,
+`<b>SG Q2.</b> List the felicity conditions for: (a) promising (b) admitting (c) declining (d) offering.`,
+`<b>SG Q4.</b> Similarities and differences between truth conditions and felicity conditions? What does it mean that felicity conditions have wider application?`],
+[`<b>Felicitous? (pp. 283–284).</b> For the five situations shown in the book (p. 283), name the act and say felicitous/infelicitous.`,
+`<b>Name the act (pp. 284–285).</b> For the three situations in the book (p. 284), give the sentence type, the act, and felicitous/infelicitous. Which felicity condition on offering does the cigarette case reveal?`,
+`<b>SG Q3.</b> Name the act, say felicitous or infelicitous and why, and give the sentence type: (a) Waiter to customer: ‘I don’t like this food!’ (b) Contest official to winner: ‘I’m sorry I gave you the prize money.’ (c) Customer: ‘I’ve had enough, thanks.’ (d) Victor to the loser: ‘I give up!’ (e) ‘I promise to bring only stale food to the picnic.’ (f) Zoo worker: ‘Can I carry that elephant for you?’ (g) Non-chessplayer: ‘I bet I can beat you at chess.’ (h) Father to child: ‘You can stay up another hour.’`],
+[`<b>Sincerity (p. 286).</b> Yes/No: (1) Helen: ‘Congratulations on passing your driving test’: has she congratulated me? (2) If she thinks I bribed the examiner, is it sincere? (3) Is believing the thing praiseworthy a sincerity condition? (4) ‘I bet you can’t beat my computer at chess’: a challenge? (5) If it’s programmed to lose, is it sincere? (6) Must the speaker think the task difficult? (7) Must the thanker approve? (8) Must the critic approve?`,
+`<b>SG Q5.</b> Why are sincerity conditions a subtype of felicity conditions, and not the other way round? How do the two differ?`,
+`<b>SG Q6.</b> Felicity or sincerity condition? (a) apologizing: unavoidable (b) apologizing: speaker responsible (c) accusing: speaker thinks the accused did it (d) accusing: speaker is aware something bad occurred (e) offering: hearer doesn’t already have it (f) offering: speaker wants to give it (g) congratulating: hearer achieved something good (h) congratulating: speaker thinks it noteworthy (i) thanking: hearer did something for speaker (j) thanking: speaker approves`,
+`<b>SG Q7.</b> Give a few sincerity conditions for the acts in Q2.`,
+`<b>SG Q8–Q9.</b> Likely sincerity conditions and act? (a) ‘I’m sorry to barge in like this.’ (b) ‘Pass the grapes, please.’ (c) ‘There are too many ants at this picnic!’ Does lack of sincerity prevent the act (grapes not wanted; ant-lover)?`,
+`<b>SG Q10.</b> How are sentence meaning and utterance meaning linked, despite their differences?`,
+`<b>SG Q1.</b> Explain: felicity conditions, sincerity conditions.`]
+],
+u24:[
+[`<b>Entry test (p. 289).</b> (1) For ‘Excuse me, you’re standing on my dress’, which statement is true? (2) Which relation is more systematic: utterance–illocution or utterance–perlocution? (3) Can an illocution normally be carried out unintentionally? (4) ‘Would you mind opening the window slightly?’ F/I (5) Visitor to patient with arms in plaster: ‘Pass the grapes, please’ F/I (6) Which is a felicity condition on requests?`,
+`<b>Coffee (p. 290).</b> Could ‘Would you like a cup of coffee?’ be (1) warning (2) thanking (3) apologizing (4) offering (5) enquiring (6) questioning?`,
+`<b>Clear? (p. 290).</b> Do both participants clearly understand the act? (1) Inspector: ‘I’ll come back and see this machine tomorrow.’ Foreman: ‘Is that a threat or a promise?’ (2) Astrologer: ‘You were born under Aquarius.’ Sceptic: ‘Are you asking me or telling me?’ (3) ‘You deserve a trip to Alaska.’ ‘Punishment or reward?’`,
+`<b>Several illocutions (p. 291).</b> Give two illocutions each: (1) ‘Can I remind everybody that we meet here again at 6 pm?’ (2) ‘Can you pass the salt?’ (3) ‘O.K. I’ll take it at that price’ (4) Man shouting at the PM: ‘What are you going to do about the three million unemployed?’ (5) Shopgirl: ‘That will be 88p, please’ (6) Attendant: ‘I’m afraid we’re closing now, Sir’`,
+`<b>SG Q2.</b> Give your own utterance with several illocutions; how can one utterance have more than one?`],
+[`<b>Direct and indirect (pp. 291–292).</b> Give both: (2) ‘Let me say immediately that I endorse the chairman’s ruling’ (3) ‘I believe you may have been looking for me’ (4) ‘I must ask you to leave’ (5) ‘Don’t you think you ought to phone your mother?’ (example: ‘Why don’t we go to Portugal this summer?’)`,
+`<b>Pedantic vs helpful (p. 292).</b> Give an unhelpful but literally correct reply and a natural reply to (2), (3) and (5) above.`,
+`<b>SG Q3.</b> Describe the difference between direct and indirect illocutions.`,
+`<b>SG Q4.</b> Direct and indirect illocutions: (a) ‘Can you hand me the butter?’ (b) ‘The car is dirty.’ (c) ‘When do you plan to dust your room?’ (d) ‘Maybe we could go to the movies.’ (e) ‘This place is really dusty.’ (f) ‘I’d like the salt.’ (g) ‘The sugar is over there.’ (h) ‘Let me be the first to say that I’m glad you’re back.’ (i) ‘Don’t you think we ought to leave?’ (j) ‘Why can’t you take out the garbage?’ (k) ‘I could clobber you for that.’ (l) ‘You took the last cookie!’ (m) ‘I wish you would wash the car.’ (n) ‘Is it right to condone murder?’ (o) ‘Why don’t you take out the garbage?’`,
+`<b>SG Q5 and Q7.</b> For each utterance in Q4, give an unhelpful pedantic reply and a helpful one (Q5), and one or two other utterances with the same indirect illocution (Q7).`],
+[`<b>Enquiring (p. 293).</b> Which two are felicity conditions for enquiring? (a) the hearer must believe the speaker knows the answer (b) the hearer must not know (c) the speaker must believe the hearer knows (d) the speaker must not know.`,
+`<b>Salt (pp. 293–294).</b> (2) Is almost anyone physically able to pass a salt-shaker? (3) So is ‘Can you pass the salt?’ infelicitous as an enquiry? (4) Is speaker’s belief in the hearer’s ability a felicity condition on requesting? (5) Give three other utterances whose indirect illocution is a request for the salt.`,
+`<b>SG Q6.</b> How do we relate an utterance’s indirect illocution to its direct one? Which earlier notion is crucial? (the main point of the unit)`,
+`<b>SG Q16.</b> Felicity conditions for requests: (a) task not yet done (b) hearer able (c) hearer willing (d) speaker wants it done. Write four indirect requests, each invoking a different one.`,
+`<b>SG Q17.</b> From these indirect questions give three felicity conditions for questions: (a) ‘I don’t know the answer to that.’ (b) ‘I’d like to know the answer to that.’ (c) ‘Do you know the answer to that?’`],
+[`<b>Directive, commissive or neither (p. 295).</b> D / C / N: (1) volunteering (2) advising (3) forbidding (4) accepting (5) requesting (6) congratulating (7) insulting (8) undertaking`,
+`<b>The diagram (p. 295).</b> Place in Directive/Commissive × Direct/Indirect: (1) ‘Can I help you?’ (offering) (2) ‘I could do with a drink’ (3) ‘Stop’ (4) ‘I promise to be there promptly’ (5) ‘Go away’ (6) ‘I would appreciate it if you went away’ (7) ‘If you need me at any time, just call’`,
+`<b>Examples (pp. 295–296).</b> Think of five directive and three commissive acts.`,
+`<b>Hearer’s ability (p. 296).</b> Could (1) ‘You can shut up’ be a command (2) ‘You can make me a cup of coffee…’ a request (3) ‘You can try wrapping it in greaseproof paper’ a suggestion? (4–6) Same with <i>Can you…?</i> (7) Do these show asserting or questioning ability achieves indirect directives?`,
+`<b>Compose (pp. 296–297).</b> (a) Assert and (b) question the hearer’s ability: (2) Father wanting the record player turned down (3) Customer wanting to see a convertible (4) Wife wanting the jam jar lid unscrewed`,
+`<b>Speaker’s ability (pp. 297–298).</b> (1) Can a monolingual English speaker felicitously volunteer to translate Welsh TV? (2) Can a non-swimmer guarantee a rescue? (3) General felicity condition on the speaker’s ability? (4–5) Assert / question the speaker’s ability to buy the hearer cigarettes. Could (4) and (5) be an offer, a promise, volunteering? (6–11)`,
+`<b>Lend and work harder (p. 298).</b> Write utterances (1) asserting (2) questioning the speaker’s ability to lend £5; (3) asserting (4) questioning the ability to work harder. Could each have a commissive illocution (5)–(8)?`,
+`<b>SG Q1, Q8, Q9.</b> Explain direct/indirect illocution, directive, commissive. Difference between directive and commissive, what they share, several examples. Why aren’t apologising, thanking, congratulating, insulting directive or commissive? Other types?`,
+`<b>SG Q10.</b> Directive, commissive or neither? (a) pledging (b) accosting (c) accusing (d) imploring (e) complaining (f) inviting (g) giving permission (h) surrendering (i) declining (j) praising (k) protesting (l) recommending`,
+`<b>SG Q11.</b> Direct/indirect directive or commissive? For indirect ones, which felicity condition? (a) ‘Put on this sweater.’ (b) ‘It would be a good idea for you to stay here.’ (c) ‘I’ll volunteer to feed the tiger.’ (d) ‘Could I get you a drink?’ (e) ‘Send back that package.’ (f) ‘I don’t think I’ll be able to go with you.’ (g) ‘Why don’t you put on this sweater?’ (h) ‘Could you give me the answer?’ (i) ‘I accept your challenge.’`,
+`<b>SG Q12–Q13.</b> How important are directives and commissives in everyday life? Compose (a) an assertion and (b) an enquiry of the hearer’s ability: professor wanting the secretary to take his calls; parent wanting the child to wash the car; someone wanting help lifting a heavy object.`,
+`<b>SG Q14.</b> Only some commissives can be conveyed indirectly (<i>Can I get you a coffee?</i> = offer, but not promise). Do the commissives from Q10 plus vowing, undertaking and guaranteeing follow the promising/offering/volunteering pattern? Does the explanation apply?`,
+`<b>SG Q15.</b> Why are these acceptable or not? (a) ‘I accept your offer.’ (b) ?‘Can I accept your offer?’ (c) ?‘I decline your offer.’ (d) ‘Can I decline your offer?’`]
+],
+u25:[
+[`<b>Entry test (p. 303).</b> Define directive act and commissive act; give an example of each; is <i>I promise to fail you if you do not hand in your essay on time</i> literally a promise?`,
+`<b>S or U? (p. 304).</b> (1) Guide: the inscription means <i>Those who enter here will live forever</i> (2) What did you mean by telling me you’d think twice about lending money to Gary? (3) When George says his gun is loaded, he means it as a threat (4) I understand the literal meaning, but can’t see why you say it to me (5) Fred knows what I mean even if I don’t use the right words (6) <i>No head injury is too trivial to ignore</i> means the opposite of what you first think`,
+`<b>SG Q5.</b> What is perhaps the main reason for preferring indirect to direct illocutions?`,
+`<b>SG Q1.</b> Explain: sentence meaning, utterance meaning, propositional content of directive and of commissive, primary illocution indicators.`],
+[`<b>Propositional content (pp. 304–305).</b> Write a declarative for each: (1) ‘I would like you to feed my cat while I’m on holiday’ (2) ‘Forceps!’ (3) ‘Relax!’ (4) ‘Don’t give up!’ (5) Would each declarative carry out the same directive? (6) In general? (7) Is ‘You will…’ polite or impolite?`,
+`<b>Interrogatives (pp. 305–306).</b> Give interrogatives for sentences (1), (3), (4); more or less polite? Do they carry out the same act as the declaratives?`,
+`<b>SG Q2.</b> Express the propositional content as a declarative; same directive illocution? comment on politeness: (a) ‘Put on this sweater.’ (b) ‘Stay over there.’ (c) ‘I’d like you to do something for me.’ (d) ‘You have to stay here.’`,
+`<b>SG Q3.</b> Give interrogatives for each in Q2; same illocution as the declarative? Politeness?`],
+[`<b>Commissive content (p. 306).</b> (1) Who performs the action in a commissive? (2) Can <i>I will give you a piece of gum</i> be the content of an offer? (3) Can any commissive’s content be <i>I will…</i>?`,
+`<b>Assert and question (pp. 306–307).</b> Assertion and question of the content for: (a) Father promising a rubber dinghy when his son can swim (b) Guest offering to wash dishes (c) Soldier volunteering to cover his section’s retreat. Could the assertions / questions be commissive acts?`,
+`<b>SG Q4.</b> Assertion (<i>I will…</i>) then question; equally suitable? (a) Student promising to finish homework (b) Host offering guests a drink (c) General accepting surrender (d) Engineer undertaking a new project`],
+[`<b>Kitchen light (p. 308).</b> ‘Will you turn off the kitchen light?’ (1) direct illocution (2) indirect (3–4) referring expressions (5–6) predicate (7–8) acts of reference/predication (9) past, present or future?`,
+`<b>Speaker and hearer (p. 309).</b> Act; is the speaker referred to; the hearer? (1) ‘I am most grateful to you’ (2) ‘Thank you very much’ (3) ‘Thanks a lot’ (4) ‘Go away’ (5) ‘Please will you pass the sugar’ (6) ‘I hereby undertake to pay all my debts’`,
+`<b>Hello (pp. 309–310).</b> (1) Does <i>I thank you</i> express a proposition with two referring expressions and a two-place predicate? (2) Illocution of ‘Hello’ (3) declarative? (4) a predicate? (5) negative of <i>I thank you</i> (6) negative of Hello? (7) a proposition?`,
+`<b>Hey and Goodbye (p. 310).</b> Illocution of ‘Hey!’ and ‘Goodbye’; propositional analysis reasonable?`,
+`<b>Primary illocution indicators (p. 310).</b> Illocution(s): (1) ‘Bravo!’ (2) ‘Please’ (3) ‘Hi’ (4) ‘Pardon?’ (5) ‘Hooray’ (6) ‘Eh?’`,
+`<b>SG Q6.</b> ‘Can you take out the garbage?’: direct and indirect illocution; referring expressions and predicator; any acts of reference or predication?`,
+`<b>SG Q7.</b> Act, and is the speaker/hearer mentioned? (a) ‘Here’s the book.’ (b) ‘Here’s the book you ordered.’ (c) ‘I appreciate the help.’ (d) ‘Scram!’ (e) ‘We’d like another helping.’`,
+`<b>SG Q8.</b> Act; any referring expressions or predicates? (a) ‘So long.’ (b) ‘Over here!’ (c) ‘What’s up?’ (d) ‘No.’ (e) ‘Ouch!’ (f) ‘Great!’ Add similar utterances.`,
+`<b>SG Q9–Q10.</b> Must the speaker and hearer be referred to for an illocution? Examples. What do <i>bravo, hello, goodbye, hey!</i> have in common, how are they classified, and what non-linguistic behaviour are they like?`]
+],
+u26:[
+[`<b>Entry test (p. 314).</b> Does A entail B? (1) John is a bachelor / John is a man (2) Eliza plays the fiddle / Someone plays a musical instrument (3) I’ve done my homework / I haven’t brushed my teeth (4) Some of the students came / Not all came (5) Mary owns three canaries / Mary owns a canary (6) John picked a tulip / John didn’t pick a rose`,
+`<b>Six students (p. 315).</b> Yes/No: (1) Does <i>some of the students</i> specify a number? (2) Is <i>Some, in fact all, of the students came</i> a contradiction? (3) If it refers to Philip, Ruth, Margaret, does it say anything about the others? (4) Can we conclude anything about the unreferred group? (5) Could they also have come? (6) Could ALL have come? (7) Does <i>Some came</i> entail <i>Not all came</i>?`,
+`<b>Inferences (p. 316).</b> (1) ‘Katie’s father didn’t give her any supper’: conclude Katie got none? (2) Son: ‘I’ve done my homework’: infer he hasn’t brushed his teeth? (3) Entailment? (4) ‘Some of them came’: infer not all? (5) Is that a reasonable inference? (6) Entailment?`,
+`<b>SG Q2.</b> What do entailment and implicature have in common? How do they differ? What does “non-truth-conditional inference” mean?`],
+[`<b>Helpful speaker (p. 316).</b> Does a helpful speaker try to (1) give vacuous answers (2) give what the hearer knows (3) give irrelevant information (4) be easy to understand (5) avoid ambiguity?`,
+`<b>Co-operative, misleading or unhelpful? C/M/U (p. 317).</b> (1) Policeman: ‘Is your father or mother at home?’ Boy (father is in): ‘Either my mother’s gone shopping or she hasn’t’ (2) Warden: ‘Is this your car, sir?’ Motorist: ‘I think it’s going to rain’ (3) Customer: ‘Where could I buy felt-tip pens?’ Shop girl (has them): ‘You could get some at Woolworths’ (4) ‘Who put the ferret in the bathtub?’ ‘Someone put it there’`,
+`<b>True? (p. 317).</b> Although unhelpful, is the second speaker telling the truth in (1)–(4)?`,
+`<b>Which maxim? I / LI / U (p. 318).</b> For (1)–(4) above, is the reply irrelevant, less informative, or unclear?`],
+[`<b>Mary speaks French (p. 318).</b> (1) Does it entail Mary is John’s daughter? (2) In reply to ‘Do any of John’s daughters speak a foreign language?’, may I conclude she is? (3) Do I assume a relevant reply? (4) If she isn’t, is it relevant? (5) Is my reasoning sensible?`,
+`<b>Some came (pp. 319–320).</b> The speaker knows all came. Is (1) ‘Some came’ true (2) ‘All came’ true (3) ‘Some’ as informative as possible (4) ‘All’ (5) Do hearers assume maximal informativeness? (6–7) Reasoning about what he would have said (8) Inferred: not all came?`,
+`<b>Wayne and Sue (p. 320).</b> (1) Which is more direct: ‘We drink’ or ‘We don’t not drink’? (2) Less clear? (3) Wayne’s reasoning? (4) What extra message might Sue convey?`,
+`<b>Salt (p. 321).</b> A: ‘Did you buy salt?’ B: ‘I tried to.’ (1) If bought, would the attempt be assumed? (2) Would mentioning it be more than necessary? (3) A’s reasoning? (4) Is “B did not buy salt” an implicature?`,
+`<b>Give the implicature (p. 321).</b> (1) ‘Do you love me?’ ‘I’m quite fond of you’ (2) ‘Was there a fiddler at the bar?’ ‘A man scraping a bow across a violin’ (3) ‘Do you like my new carpet?’ ‘The wallpaper’s not bad’`,
+`<b>Which maxim? R / I / C (pp. 321–322).</b> (1) ‘My car’s broken down’ / ‘There is a garage round the corner’ (2) ‘What subjects is Jack taking?’ / ‘He’s not taking Linguistics’ (3) ‘Brushed your teeth and tidied your room?’ / ‘I’ve brushed my teeth’ (4) ‘Who was that man?’ / ‘That was my mother’s husband’ (5) ‘Is Betsy in?’ / ‘Her light is on’`,
+`<b>Fill in B (pp. 322–323).</b> Write what B could say to implicate (not entail): (1) ‘Let’s try the new Arab restaurant’ → likely no vegetarian food (2) ‘Meet me at Piccadilly Circus at midnight’ → not safe (3) ‘Do you use your local swimming pool?’ → salt water (4) ‘How much do I owe you now?’ → debts large and complicated`,
+`<b>SG Q3.</b> Give B’s implicature and the maxim flouted: (a) Professor: ‘I will say that you were always neatly dressed, punctual, and unfailingly polite.’ (b) ‘How are you today?’ ‘Lansing is the capital of Michigan.’ (c) ‘I’m not feeling well.’ ‘There’s a hospital across the street.’ (d) ‘What did you think of that movie?’ ‘The costumes were authentic.’ (e) ‘How did you get that car into the dining room?’ ‘I made a left turn out of the kitchen.’ (f) the long answer about painting the living room (g) the long answer about the weather (h) the birthday-cake recipe (i) ‘How do you like my new suit?’ ‘Your shoes look nice.’ (j) ‘Homework done and garbage out?’ ‘I’ve taken out the garbage.’ (k) ‘I may win the lottery.’ ‘There may be people on Mars, too.’`,
+`<b>SG Q4.</b> Write a B that implicates: (a) the store sells expensive merchandise (b) the food there is too fattening (c) the Browns are home when their car is in the driveway (d) B isn’t sure which way to turn (e) B is having trouble in the course`,
+`<b>SG Q1.</b> Explain: inference, entailment, implicature, cancellation, Co-operative Principle, maxims of relevance, informativeness and clarity.`],
+[`<b>Cancelling (p. 323).</b> (1) Does ‘Some of my friends are linguists’ normally implicate not all are? (2) Cancelled by ‘…in fact, all of my friends are linguists’? (3) Is <i>Some, in fact all…</i> a contradiction? (4) Teacher: ‘The students who answered section A have passed’: implicature that others failed? (5) Write a cancelling continuation. (6) Is “…just as the students who did not answer those questions” a contradiction?`,
+`<b>SG Q5.</b> Does <i>Most birds are on the lawn</i> entail or only implicate <i>Many birds are on the lawn</i>? Use the cancellation test on <i>Most birds are on the lawn, but in fact there are not many</i>. What about <i>most</i> and <i>many</i> affects your judgement?`,
+`<b>SG Q6.</b> A: ‘I may win the lottery for $83 million.’ B: ‘There may be people on Mars, too.’ A: ‘What are you, some kind of astronomer?’ What effect does A’s retort have on B’s implicature?`]
 ]};
 const KT={
-u9:['sense','analytic','synthetic','contradiction','necessary condition','sufficient set of conditions','stereotype','prototype','extension'],
-u10:['synonymy','paraphrase','hyponymy','superordinate','co-hyponyms','entailment','transitive relation','intension','Basic Rule of Sense Inclusion'],
-u11:['binary antonyms','converses','multiple incompatibility','gradable antonyms','contradictoriness','lexical ambiguity','structural ambiguity','homonymy','polysemy','vagueness'],
-u27:['idiom','compositional','metaphor','source / target domain','structural metaphor','orientational metaphor','ontological metaphor','personification','metonymy']};
-const LS='sem-answers-v2',$=id=>document.getElementById(id);
+u2:['utterance','sentence','proposition','declarative','interrogative','imperative','propositional content','assert vs mention'],
+u21:['speech act','act of referring','act of assertion','descriptive fallacy','performative','constative','performative verb','hereby test'],
+u22:['perlocution','illocution','phonic act','propositional act','sentence type vs typical act'],
+u23:['felicity conditions','sincerity conditions','truth vs felicity conditions','metalanguage'],
+u24:['direct illocution','indirect illocution','directive','commissive','pedantic reply test','felicity-condition rule'],
+u25:['sentence meaning','utterance meaning','propositional content (directive)','propositional content (commissive)','primary illocution indicators','politeness'],
+u26:['inference','entailment','implicature','cancellation','Co-operative Principle','maxim of relevance','maxim of informativeness','maxim of clarity']};
+const LS='prag-answers-v1',$=id=>document.getElementById(id);
 let A={},ts=0,cur={u:'u9',v:'theory'},D=null,saveT,dbT;
 try{const s=JSON.parse(localStorage.getItem(LS)||'{}');A=s.a||{};ts=s.ts||0}catch(e){}
 const keys=u=>X[u.id].flatMap((t,ti)=>t.map((_,ei)=>u.id+'-'+ti+'-'+ei));
 const done=u=>keys(u).filter(k=>(A[k]||'').trim()).length;
 const Q={
-u9:[
-["Which sentence is analytic?",["John’s brother is nine years old","My watch is slow","Sam’s wife is married","Some typewriters are dusty"],2,"Being married is part of the sense of wife, so the sentence is true by sense alone. The others depend on facts."],
-["Which sentence is a contradiction?",["Cats are animals","That girl is her own mother’s mother","Alice is Ken’s sister","If it breaks, it breaks"],1,"Nobody can be her own mother’s mother: necessarily false."],
-["Why are synthetic sentences informative?",["They are always true","They contain rare words","Their truth depends on the world, so they tell you something new","They have no sense"],2,"Analytic sentences and contradictions tell you nothing new; synthetic ones do."],
-["Which is a necessary condition for being a bachelor?",["Being tall","Being male","Being rich","Being young"],1,"Male must hold; the others need not."],
-["What is a stereotype?",["The set of all things a word refers to","A definition true of every case","A word’s opposite","A list of typical features of a thing"],3,"A stereotype lists typical features; extension is the set of all referents; sense is more basic."],
-["Removing “not” from an analytic sentence containing it usually gives…",["a synthetic question","a paraphrase","a contradiction","a hyponym"],2,"Adding or removing “not” flips analytic ↔ contradiction."]],
-u10:[
-["Which pair has the same sense in the context given?",["house / apartment","head / guts","large / ripe tomatoes","conceal / hide the evidence"],3,"Only conceal/hide shares a sense here."],
-["Which pair are paraphrases?",["John is the parent of James / James is the parent of John","Some countries have no coastline / Not all countries have a coastline","The fly was on the wall / The wall was under the fly","Max baked the cake / Max ate the cake"],1,"Paraphrases entail each other: they express the same proposition."],
-["Scarlet is to red as…",["oak is to tree","tree is to oak","hot is to cold","buy is to sell"],0,"Scarlet is a hyponym of the superordinate red; oak is a hyponym of tree."],
-["John boiled an egg entails…",["John fried an egg","John ate an egg","John owned a hen","John cooked an egg"],3,"Boil is a hyponym of cook, so the more specific sentence entails the general one."],
-["Which pair does NOT give an entailment?",["Henry chewed a tulip → …a flower","Mary bought a big house → …a big building","Mary bought a house → …a building","Mary didn’t buy a building → …a house"],1,"Gradable adjectives like big break the Basic Rule: a big house is not necessarily a big building."],
-["Synonymy is called symmetrical hyponymy because…",["synonyms are co-hyponyms","one is the superordinate","each synonym is a hyponym of the other","synonyms are binary antonyms"],2,"If each includes the sense of the other, they have the same sense."]],
-u11:[
-["Dead / alive are…",["gradable antonyms","converses","multiple incompatibles","binary antonyms"],3,"Binary: two terms cover everything and one entails not the other."],
-["Buy / sell are…",["converses","binary antonyms","gradable antonyms","co-hyponyms"],0,"Converses: the same relation seen from opposite directions."],
-["Which adjective is gradable?",["electrical","triangular","hot","pregnant"],2,"It takes very and how?; the others do not."],
-["“The chicken is ready to eat” is ambiguous because…",["a word has two senses","it is a contradiction","chicken is vague","the sentence can be grouped in two ways"],3,"Structural ambiguity: no ambiguous word, but two groupings."],
-["Bank (money / river) is an example of…",["polysemy","homonymy","vagueness","converseness"],1,"Homonymy: unrelated senses. Polysemy has related senses (mouth)."],
-["X contradicts Y when…",["X is a synonym of Y","X is analytic","X entails not-Y","X is vaguer than Y"],2,"Contradictoriness is a relation between two sentences that cannot both be true."]],
-u27:[
-["What makes a phrase an idiom?",["It is always metaphorical","Its meaning is not built from the literal meanings of its words","It contains a verb","It is ungrammatical"],1,"Idioms are non-compositional."],
-["ARGUMENT IS WAR is a…",["structural metaphor","orientational metaphor","ontological metaphor","metonymy"],0,"One whole concept is structured by another."],
-["HAPPY IS UP is a…",["structural metaphor","orientational metaphor","personification","idiom"],1,"Spatial orientation structures the concept."],
-["“Cancer caught up with him” shows…",["metonymy","an orientational metaphor","a binary antonym","personification"],3,"An abstract entity is given human traits."],
-["“The ham sandwich wants his bill” is…",["a simile","a metaphor","an idiom","metonymy"],3,"The sandwich stands for the customer who ordered it."],
-["Key difference between metaphor and metonymy?",["Metonymy is literal","Metaphor maps across domains; metonymy links things within one domain","Metaphor never uses nouns","They are the same"],1,"Metaphor compares across domains; metonymy uses an association."]]};
+u2:[
+["Which is an abstract string of words belonging to a language?",["utterance","proposition","sentence","gesture"],2,"A sentence has no time, place or loudness, but belongs to a language."],
+["Two people each say ‘Hello’. How many utterances?",["one","two","zero","it depends on the language"],1,"Each act of speaking is a separate utterance."],
+["Which can be loud or have an accent?",["sentence","proposition","a word list","utterance"],3,"Utterances are physical events."],
+["‘John gave Mary a book’ / ‘Mary was given a book by John’ express…",["different propositions","no proposition","the same proposition","different sentences, so different propositions"],2,"They cannot differ in truth value."],
+["A declarative ____ a proposition; an interrogative ____ it.",["mentions / asserts","asserts / mentions","denies / asserts","asserts / asserts"],1,"Same propositional content, different force."],
+["Which belongs to no particular language?",["sentence","word","utterance","proposition"],3,"A perfect translation expresses the same proposition."]],
+u21:[
+["The Descriptive Fallacy is the view that…",["assertions only describe states of affairs","all utterances are questions","performatives are false","words have no meaning"],0,"Speakers also warn, promise, complain and more."],
+["‘I promise to repay you’ is…",["constative","performative","a proposition","a perlocution"],1,"It performs and describes the act at once."],
+["‘John promised to repay me’ is…",["performative","an order","constative","an apology"],2,"It describes a promise but does not make one."],
+["Which verb passes the hereby test?",["believe","argue","squeal","warn"],3,"I hereby warn you is natural; I hereby believe is not."],
+["Performatives typically take the form…",["you + past tense","I + performative verb, present tense","they + future","any sentence with a verb"],1,"With exceptions such as You are hereby forbidden…"],
+["Performativity belongs to…",["utterances","propositions","isolated words","abstract sentences only"],0,"It is a property of utterances."]],
+u22:[
+["The typical act of an imperative sentence is…",["asserting","asking","ordering","thanking"],2,"Declarative–asserting, interrogative–asking, imperative–ordering."],
+["A perlocution is…",["the act of making sounds","an act within a social convention","a reference and predication","an effect on the hearer"],3,"E.g. frightening, persuading."],
+["Which is an illocution?",["frightening","persuading","amusing","warning"],3,"Warning is an act within a social convention."],
+["Compared with perlocutions, illocutions are…",["intended and under the speaker’s control","never intended","only effects","evident afterwards only"],0,"Illocutions are evident when the utterance is made."],
+["A parrot saying ‘Fire’ performs…",["a warning","a propositional act","an illocution","only a phonic act"],3,"No propositional or illocutionary act."],
+["Accusation followed by denial is an example of…",["a perlocution","an illocution sequence","a phonic act","a performative verb"],1,"Illocutions come in social sequences."]],
+u23:[
+["Felicity conditions are…",["conditions for a sentence to be true","conditions for performing an act properly","rules of grammar","conditions on word meaning"],1,"They must hold for an illocution to be carried out felicitously."],
+["Unlike truth conditions, felicity conditions apply to…",["only declaratives","only imperatives","all sentence types","only performatives"],2,"Hence wider application."],
+["A felicity condition on ordering is that…",["the hearer is happy","the speaker has authority over the hearer","the order is polite","the hearer agrees"],1,"A servant ordering a Queen is infelicitous."],
+["An insincere apology is…",["not an apology at all","a contradiction","a perlocution","still an apology, but insincere"],3,"Failing a sincerity condition does not stop the act being performed."],
+["Offering a cigarette to someone already holding one is odd because…",["the hearer must not already have it","cigarettes are harmful","offers are impolite","the hearer cannot speak"],0,"A felicity condition on offering."],
+["A sincerity condition for thanking is that the speaker…",["approves of what the hearer did","is angry","is the hearer’s boss","expects payment"],0,"Thanking requires approval."]],
+u24:[
+["Direct illocution of ‘Can you pass the salt?’",["an order","a promise","a request","an enquiry about ability"],3,"Read literally, it asks whether you are able."],
+["Indirect illocution of ‘Can you pass the salt?’",["a request","a promise","a warning","a greeting"],0,"The further act intended."],
+["‘Yes, I can’ (and nothing else) is…",["a helpful reply","a pedantic reply to the direct illocution","a promise","an order"],1,"A pedantic reply answers only the direct illocution."],
+["The indirect illocution is usually…",["any act at all","an act with no conditions","the act whose felicity condition has been mentioned","the opposite of the direct one"],2,"The speaker mentions a condition (hearer’s ability) of the request."],
+["Which is a commissive?",["ordering","requesting","advising","promising"],3,"Commissives commit the speaker to act."],
+["Direct vs directive: which is correct?",["They mean the same","Direct/indirect = how an act is performed; directive = a kind of act","Directive means polite","Direct means commissive"],1,"E.g. Can you pass the salt? is an indirect directive."]],
+u25:[
+["Utterance meaning is…",["context-free meaning of a sentence","what a speaker means in a situation","the dictionary entry","the same as sentence meaning"],1,"Sentence meaning is context-free."],
+["Propositional content of the directive ‘Relax!’",["I relax","You relaxed","Will you relax?","You will relax"],3,"A declarative about the hearer’s action."],
+["Commissive content can be conveyed by…",["asserting but not questioning","questioning but not asserting","both always","neither"],0,"I’ll help works; Will I help? does not."],
+["Which is a primary illocution indicator?",["Hello","The cat sat","Thank you very much","I promise to go"],0,"No proposition, reference or predicate."],
+["A main reason for choosing indirect illocutions is…",["politeness","brevity","grammar","accent"],0,"Indirectness softens requests."],
+["Which mentions both speaker and hearer?",["Thanks a lot","Go away","Hello","I am most grateful to you"],3,"I = speaker, you = hearer."]],
+u26:[
+["‘Some of the students came’ implicates…",["all came","none came","not all came","the teacher came"],2,"By informativeness: a helpful speaker would have said all."],
+["A reply irrelevant to the question violates the maxim of…",["relevance","clarity","informativeness","truth"],0,"Relevance: stay on the topic."],
+["Can an implicature be cancelled?",["No, never","Only with a question","Only in writing","Yes, without contradiction"],3,"Some, in fact all, came."],
+["‘I killed him and he didn’t die’ shows that an entailment…",["can be cancelled","can be cancelled by a question","cannot be cancelled without contradiction","is an implicature"],2,"Cancelling an entailment gives a contradiction."],
+["The Co-operative Principle says…",["be as helpful to the hearer as you can","always tell the truth","say as little as possible","never be indirect"],0,"Truthful is not enough; be helpful."],
+["‘Mary speaks French’, answering a question about John’s daughters, implicates…",["Mary is John’s daughter","Mary is a teacher","Mary dislikes John","Mary is French"],0,"The hearer assumes the reply is relevant."]]};
 const QK=LS+'-quiz';let QS={};try{QS=JSON.parse(localStorage.getItem(QK)||'{}')}catch(e){}
 function qsave(){try{localStorage.setItem(QK,JSON.stringify(QS))}catch(e){}}
 function qsc(uid){const s=QS[uid];return s?Q[uid].reduce((t,q,i)=>t+(s.a&&s.a[i]===q[2]?1:0),0):0}
