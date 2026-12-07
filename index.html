@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Semantics Study Guide: Units 9, 10, 11, 27</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mut:#5f6670;--line:#dcd8cf;--ex:#fbf7ec;
+--c9:#2563eb;--c10:#0d9488;--c11:#c2410c;--c27:#7c3aed;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171a;--card:#1e2126;--ink:#e8e8e6;--mut:#a3a9b2;--line:#363b43;--ex:#252219;
+--c9:#6ea0ff;--c10:#3fd0c0;--c11:#ff9a62;--c27:#b79cff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171a;--card:#1e2126;--ink:#e8e8e6;--mut:#a3a9b2;--line:#363b43;--ex:#252219;--c9:#6ea0ff;--c10:#3fd0c0;--c11:#ff9a62;--c27:#b79cff;color-scheme:dark}
+html{scroll-padding-top:60px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 60px}
+header{padding:28px 0 8px}
+h1{margin:0 0 6px;font-size:1.9rem;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:8px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+nav a{padding:6px 12px;border-radius:99px;border:1.5px solid var(--c);color:var(--c);text-decoration:none;font-weight:600;font-size:.9rem}
+nav a:hover{background:var(--c);color:var(--bg)}
+.map{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:16px 0;font-size:.92rem}
+.map b{color:var(--ink)}
+.unit{margin-top:36px}
+.uh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--c);padding-bottom:6px;margin-bottom:14px}
+.uh span.n{background:var(--c);color:var(--bg);padding:2px 10px;border-radius:6px;font-weight:700}
+.uh h2{margin:0;font-size:1.35rem}.uh small{color:var(--mut);margin-left:auto}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.k{border-left:5px solid var(--c)}
+.e{background:var(--ex);border-style:dashed}
+.card h3{margin:0 0 8px;font-size:1.02rem;color:var(--c)}
+.tag{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:4px;font-weight:700}
+ul,ol{margin:6px 0 6px 1.1em;padding:0}li{margin:3px 0}
+b{font-weight:650}
+.def{background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:8px;padding:6px 10px;margin:6px 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0}
+td,th{border:1px solid var(--line);padding:4px 7px;text-align:left}th{background:color-mix(in srgb,var(--c) 12%,transparent)}
+details{margin-top:8px}summary{cursor:pointer;font-weight:650;color:var(--c)}
+details>div{margin-top:6px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 8%,transparent);font-size:.92rem}
+em.x{color:var(--mut);font-style:normal}
+@media (max-width:760px){.row{grid-template-columns:1fr}.uh small{margin-left:0}}
+@media print{nav{display:none}details>div{display:block}.row{break-inside:avoid}}
+
+nav{gap:6px}.tab{font:inherit;font-weight:650;padding:7px 14px;border-radius:99px;border:1.5px solid var(--c);background:transparent;color:var(--c);cursor:pointer}
+.tab.on{background:var(--c);color:var(--bg)}.tab small{margin-left:6px;opacity:.85;font-weight:500}
+.seg{display:flex;gap:8px;margin:0 0 14px}.seg button{flex:1;font:inherit;font-weight:650;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.seg button.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--card));color:var(--c)}
+.road{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px;font-size:.85rem;color:var(--mut)}
+.road a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 9px}.road a b{color:var(--c)}
+.card{margin-bottom:14px}.lnk{font:inherit;font-size:.85rem;font-weight:650;color:var(--c);background:none;border:0;cursor:pointer;padding:6px 0 0}
+.topic h3{font-size:1.1rem;margin:22px 0 10px;color:var(--c);border-bottom:2px solid var(--line);padding-bottom:4px}.topic h3 .lnk{float:right;padding:0}
+.q{font-size:.95rem}textarea{width:100%;margin-top:10px;padding:10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;resize:vertical;min-height:80px}
+textarea:focus{outline:2px solid var(--c);border-color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:99px;padding:3px 11px;font-size:.88rem}
+.note{color:var(--mut);font-size:.9rem;margin:0 0 10px}
+.tools{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:4;background:var(--bg);gap:8px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--mut)}
+.tools button{font:inherit;font-size:.85rem;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}.tools #st{margin-right:auto}
+@media print{.tools,.seg,.road{display:none}textarea{min-height:120px}}
+
+.pbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-bottom:18px}
+.trk{flex:1;min-width:120px;height:10px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent);overflow:hidden}.trk i{display:block;height:100%;background:var(--c);transition:width .3s}
+.topic{margin:0 0 24px}
+.th{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,var(--card));border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));cursor:pointer;user-select:none}
+.th>div{flex:1;min-width:0}.tt{font-weight:700;font-size:1.05rem}.th small{color:var(--mut)}
+.tn{width:34px;height:34px;border-radius:50%;background:var(--c);color:var(--bg);display:grid;place-items:center;font-weight:700;flex:none}
+.tp{font-weight:700;font-size:.85rem;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line)}.tp.full{background:#16a34a;color:#fff;border-color:#16a34a}
+.th .lnk{padding:0}.chev{transition:transform .2s}.topic.shut .chev{transform:rotate(-90deg)}.topic.shut .tb{display:none}
+.tb{padding:14px 0 0 14px;border-left:3px solid color-mix(in srgb,var(--c) 35%,transparent);margin-left:16px}
+.xc{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.xc.done{border-color:#16a34a}.xc.done .num{background:#16a34a}
+.num{flex:none;width:32px;height:32px;border-radius:10px;background:var(--c);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.xb{flex:1;min-width:0}.xh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}.xh b{font-size:1.02rem}
+.chip{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.chip.sg{background:color-mix(in srgb,#d97706 18%,transparent);color:#b45309}.chip.en{background:color-mix(in srgb,#64748b 20%,transparent);color:var(--mut)}
+.chip.pg{text-transform:none;letter-spacing:0;background:transparent;border:1px solid var(--line);color:var(--mut)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip.sg{color:#fbbf24}}
+.in{margin:0 0 8px;font-size:.96rem}.its{display:grid;gap:5px;margin-bottom:8px}
+.it{display:flex;gap:10px;align-items:flex-start;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 7%,transparent);font-size:.95rem}
+.mk{flex:none;min-width:24px;height:24px;border-radius:99px;border:1.5px solid var(--c);color:var(--c);display:grid;place-items:center;font-size:.78rem;font-weight:700}
+.xc textarea{margin-top:4px;min-height:90px;background:var(--bg);border-style:dashed;font-size:.98rem;line-height:1.5}
+@media (max-width:640px){.xc{padding:10px;gap:8px}.num{width:28px;height:28px}.tb{padding-left:8px;margin-left:8px}.th .lnk{display:none}}
+
+.op{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.op:hover:not(:disabled){border-color:var(--c)}.op:disabled{cursor:default;opacity:1;color:var(--ink)}
+.op.ok{border-color:#16a34a;background:color-mix(in srgb,#16a34a 16%,var(--card))}.op.no{border-color:#dc2626;background:color-mix(in srgb,#dc2626 14%,var(--card))}
+.fb{padding:8px 12px;border-radius:8px;font-size:.92rem;margin-top:4px}.fb.g{background:color-mix(in srgb,#16a34a 14%,transparent)}.fb.r{background:color-mix(in srgb,#dc2626 12%,transparent)}
+.xc.bad{border-color:#dc2626}.xc.bad .num{background:#dc2626}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Semantics Study Guide</h1>
+<p class="sub">Hurford, Heasley &amp; Smith, <i>Semantics: A Coursebook</i> (2nd ed.). Each unit has a Theory page and an Exercises page (all exercises from the book) with a box under each one for your answer, plus a Quiz to check your understanding.</p>
+</header>
+<div class="map"><b>Your topic list → book units.</b> Sense properties of sentences = <b>Unit 9</b> · Sense relations = <b>Units 10–11</b> · Non-literal meaning = <b>Unit 27</b>. Pragmatics (Units 2, 21–26) comes in the next part.</div>
+<nav id="nav"></nav>
+<div id="tools" class="tools" style="display:none"><span id="st">Answers save automatically</span><button id="copy">Copy all my answers</button><button id="dl">Download .txt</button><button id="clr">Clear</button></div>
+<main id="main"></main>
+</div>
+<script>
+const U=[
+{id:'u9',n:'Unit 9',t:'Sense properties and stereotypes',pg:'book pp. 93–104',c:'--c9',rows:[
+{h:'What is “sense”?',p:'p. 94',
+k:`<div class="def"><b>Sense</b> = the indispensable <b>hard core of meaning</b> of an expression, ignoring context.</div>
+<ul><li>Sense of an expression = its <b>sense properties</b> + its <b>sense relations</b> to other expressions.</li>
+<li>Sense belongs to words and sentences, <b>not</b> to speaker meaning on one occasion.</li>
+<li>Disagreements are only about facts once the meanings are agreed.</li></ul>`,
+e:`<p>Each dialogue gets stuck. Which meaning convention does B ignore?</p>
+<ol><li>“It was a cat.” / “But how do you know it was an <i>animal</i>?”</li>
+<li>“My neighbour’s child is an <i>adult</i>… still a child.”</li>
+<li>“I <i>killed</i> the parrot.” / “No, it’s not <i>dead</i>.”</li></ol>`,
+a:`(1) <i>cat</i> includes <i>animal</i>. (2) <i>adult</i> excludes <i>child</i>. (3) anything <i>killed</i> is necessarily <i>dead</i>.`},
+{h:'Analytic, synthetic, contradiction',p:'pp. 95–97',
+k:`<table><tr><th>Type</th><th>Truth</th><th>Example</th></tr>
+<tr><td><b>Analytic</b></td><td>necessarily TRUE (by the senses of its words)</td><td>All elephants are animals</td></tr>
+<tr><td><b>Synthetic</b></td><td>true or false, depends on the world</td><td>John is from Ireland</td></tr>
+<tr><td><b>Contradiction</b></td><td>necessarily FALSE</td><td>This animal is a vegetable</td></tr></table>
+<ul><li>Adding or removing <i>not</i> flips analytic ↔ contradiction.</li>
+<li>Only for statements: questions and commands can’t be true/false.</li>
+<li>Synthetic sentences are informative; analytic ones and contradictions are not.</li>
+<li>These are sense <b>properties</b> of sentences (they depend on relations like hyponymy).</li></ul>`,
+e:`<p>Mark A, S or C:</p>
+<ol><li>Sam’s wife is married</li><li>John’s brother is nine years old</li>
+<li>That girl is her own mother’s mother</li><li>Some typewriters are dusty</li>
+<li>If it breaks, it breaks</li><li>John killed Bill, who remained alive for many years after</li></ol>
+<p><em class="x">Study guide Q8: why are synthetic sentences informative but analytic ones not?</em></p>`,
+a:`(1) A (2) S (3) C (4) S (5) A (6) C.<br>Q8: a synthetic sentence tells you something about the world you didn’t already know; an analytic one only repeats what the word meanings already guarantee.`},
+{h:'Necessary and sufficient conditions',p:'pp. 99–101',
+k:`<div class="def"><b>Necessary condition</b>: a thing MUST meet it (four-sided for <i>square</i>).<br><b>Sufficient set</b>: if all are met, the predicate is guaranteed (plane figure + four equal sides + right angles).</div>
+<ul><li>Full definitions work for a few predicates: kinship terms, shapes (<i>father</i> = male parent).</li>
+<li>Wittgenstein’s <b>game</b>: no definition covers all games, yet dictionary definitions still help.</li>
+<li>Every predicate has <i>some</i> necessary/sufficient ingredients.</li></ul>`,
+e:`<p>Yes or No?</p>
+<ol><li>Is <i>male</i> necessary for <i>bachelor</i>?</li>
+<li>Is <i>adult, male, human, unmarried</i> sufficient for <i>bachelor</i>?</li>
+<li>Is <i>three-dimensional + circular in cross-section</i> sufficient for <i>sphere</i>?</li>
+<li>Is <i>hexagon</i> = “five-sided plane figure”?</li>
+<li>Is <i>flower</i> necessary for <i>rose</i>?</li></ol>`,
+a:`(1) Yes (2) Yes (the book notes debate over monks/priests) (3) No, a cylinder also fits (4) No, hexagons have six sides (5) Yes.`},
+{h:'Stereotype vs prototype',p:'pp. 101–103',
+k:`<table><tr><th></th><th>Thing(s)</th><th>Abstract description</th></tr>
+<tr><td>All examples</td><td><b>Extension</b></td><td><b>Sense</b></td></tr>
+<tr><td>Typical examples</td><td><b>Prototype</b></td><td><b>Stereotype</b></td></tr></table>
+<ul><li><b>Stereotype</b> = list of <i>typical</i> features (cat: furry, four legs, about 50 cm…).</li>
+<li><b>Prototype</b> = an actual typical thing; a stereotype describes it.</li>
+<li>You can know a stereotype without ever meeting a prototype (<i>ghost</i>, <i>flying saucer</i>).</li>
+<li>Stereotype is less basic than sense.</li></ul>`,
+e:`<ol><li>Give four features for the stereotype of <i>elephant</i> (nothing that belongs to its sense).</li>
+<li>Give four features for the stereotype of <i>cup</i>.</li>
+<li>Q11: What is the difference between prototype and stereotype?</li></ol>`,
+a:`(1) e.g. grey, thick-skinned, trunk, tusks, weighs tons. (2) e.g. small, round in cross-section, handle, made to fit a saucer. (3) Prototype = a particular typical thing; stereotype = the list of typical features describing it, which may allow a range (colours) where a prototype is one specific value.`}
+]},
+{id:'u10',n:'Unit 10',t:'Sense relations (1): identity and similarity',pg:'book pp. 105–119',c:'--c10',rows:[
+{h:'Synonymy',p:'pp. 106–107',
+k:`<div class="def"><b>Synonymy</b>: two predicates with the same (partial) sense: <i>stubborn/obstinate</i>.</div>
+<ul><li>Strict: identity of sense, so perfect synonyms are rare.</li>
+<li>Ignores style/dialect: <i>kids/children</i>, <i>fall/autumn</i>.</li>
+<li>Holds between <b>predicates</b> (a word in one sense), not word forms: <i>hide</i><sub>2</sub> = <i>conceal</i>.</li>
+<li>Test with a sentence frame: <i>deep/profound</i> sympathy, but a <i>deep</i> river.</li></ul>`,
+e:`<p>Same sense (S) or different (D)?</p>
+<ol><li>conceal / hide the evidence</li><li>These tomatoes are large / ripe</li>
+<li>a wide / broad street</li><li>buy a new house / apartment</li>
+<li>wound in his head / guts</li></ol>
+<p><em class="x">Then: for <i>ripe/mature</i> and <i>side/edge</i> write one sentence where both fit and one where only one fits.</em></p>`,
+a:`(1) S (2) D (3) S (4) D (5) D.<br>e.g. a ripe/mature cheese vs <i>a mature person</i> (not “ripe”); the house is at the side/edge of the lake vs <i>opposite sides</i> of the world.`},
+{h:'Paraphrase',p:'pp. 108–109',
+k:`<div class="def"><b>Paraphrase</b>: two sentences expressing the same proposition (same referents assumed).</div>
+<ul><li>Paraphrase is to <b>sentences</b> what synonymy is to <b>predicates</b>.</li>
+<li>Always same truth value: if A is true B is true, and vice versa.</li>
+<li>Equivalent test: they have <b>exactly the same entailments</b>.</li>
+<li>Active/passive, <i>sold to/bought from</i>, and word-order variants count.</li></ul>`,
+e:`<p>Paraphrase (P) or not (NP)?</p>
+<ol><li>John is the parent of James / James is the child of John</li>
+<li>John is the parent of James / James is the parent of John</li>
+<li>The fly was on the wall / The wall was under the fly</li>
+<li>Some countries have no coastline / Not all countries have a coastline</li>
+<li>Jerry took out the garbage / Jerry took the garbage out</li></ol>`,
+a:`(1) P (2) NP (3) NP (4) P (5) P.`},
+{h:'Hyponymy',p:'pp. 109–111',
+k:`<div class="def"><b>Hyponymy</b>: the sense of one predicate is included in another. <i>scarlet</i> is a <b>hyponym</b> of <i>red</i> (the <b>superordinate</b>).</div>
+<ul><li>Hyponyms of the same superordinate are <b>co-hyponyms</b> (<i>oak, ash, beech</i> under <i>tree</i>).</li>
+<li>Superordinate = more general; hyponym = more specific (more information, fewer referents).</li>
+<li>Synonymy = <b>symmetrical hyponymy</b> (each is a hyponym of the other).</li>
+<li><b>Intension</b> = sense (logicians’ term). Senses: <i>cow</i> includes <i>animal</i>. Extensions: all cows ⊂ all animals.</li></ul>`,
+e:`<ol><li>Add hyponyms: <i>pig</i> (sow, …), <i>tree</i> (beech, …), <i>emotion</i> (fear, …).</li>
+<li>Q11a: Arrange as a taxonomy and mark co-hyponyms: <i>hammer, screwdriver, wrench, awl, tool, pliers</i></li>
+<li>Q14: Hyponymy is to ____ as synonymy is to ____.</li></ol>`,
+a:`(1) piglet, boar / oak, sycamore / love, anger. (2) <i>tool</i> on top; the other five are co-hyponyms. (3) Hyponymy is to <b>entailment</b> as synonymy is to <b>paraphrase</b> (word-level ↔ sentence-level).`},
+{h:'Entailment',p:'pp. 111–114',
+k:`<div class="def">X <b>entails</b> Y if Y must be true whenever X is true. <i>John killed Bill</i> ⊨ <i>Bill died</i>.</div>
+<ul><li>Entailment is <b>transitive</b>: X⊨Y and Y⊨Z gives X⊨Z.</li>
+<li>Paraphrase = <b>two-way</b> (symmetric) entailment.</li></ul>
+<table><tr><th></th><th>Words</th><th>Sentences</th></tr>
+<tr><td>one-way</td><td>hyponymy</td><td>entailment</td></tr>
+<tr><td>two-way</td><td>synonymy</td><td>paraphrase</td></tr></table>`,
+e:`<p>Correct (C) or incorrect (I)?</p>
+<ol><li>John cooked an egg entails John boiled an egg</li>
+<li>John boiled an egg entails John cooked an egg</li>
+<li>I saw a boy entails I saw a person</li>
+<li>John stole a car entails John took a car</li>
+<li>His speech disturbed me entails His speech deeply disturbed me</li></ol>`,
+a:`(1) I (2) C (3) C (4) C (5) I. The more specific sentence entails the more general one, not the reverse.`},
+{h:'Basic Rule of Sense Inclusion (and its exceptions)',p:'pp. 114–116, 119',
+k:`<div class="def"><b>Basic Rule</b>: if sentences A and B differ only in that A has X, B has Y, and X is a hyponym of Y, then <b>A entails B</b>.<br><i>Henry chewed a tulip</i> ⊨ <i>…a flower</i>.</div>
+<ul><li><b>Negation reverses it</b>: <i>not … a flower</i> ⊨ <i>not … a tulip</i>.</li>
+<li><b><i>All</i> reverses it</b> too (only if the set exists).</li>
+<li><b>Gradable adjectives</b> break it: a big mouse is not a big animal, so no entailment.</li></ul>`,
+e:`<ol><li>Q15: a) Mary bought a house; b) Mary bought a building. Entailment?</li>
+<li>Q16: Why does the rule fail for “Mary did not buy a house / …a building” and “Mary bought all the houses / …all the buildings”?</li>
+<li>Q17: Mary bought a big house / Mary bought a big building. Entailment?</li></ol>`,
+a:`(1) a ⊨ b (house is a hyponym of building). (2) With <i>not</i> and <i>all</i> the direction flips: (b) entails (a). (3) None: <i>big</i> is relative to the noun, so a big house isn’t necessarily a big building.`}
+]},
+{id:'u11',n:'Unit 11',t:'Sense relations (2): oppositeness and ambiguity',pg:'book pp. 120–140',c:'--c11',rows:[
+{h:'Four kinds of “opposite”',p:'pp. 121–126',
+k:`<table><tr><th>Type</th><th>Key idea</th><th>Ex.</th></tr>
+<tr><td><b>Binary</b> (complementary)</td><td>two terms cover everything; one entails <i>not</i> the other</td><td>dead/alive</td></tr>
+<tr><td><b>Converse</b></td><td>same relation, reversed order</td><td>buy/sell</td></tr>
+<tr><td><b>Multiple incompatibility</b></td><td>3+ mutually exclusive terms (co-hyponyms)</td><td>seasons</td></tr>
+<tr><td><b>Gradable</b></td><td>ends of a scale; take <i>very</i> / <i>how?</i></td><td>hot/cold</td></tr></table>
+<ul><li><i>give/take</i> and <i>come/go</i> are not exact converses.</li>
+<li>Non-gradable: <i>electrical, triangular</i>.</li></ul>`,
+e:`<p>Classify B / M / C / G:</p>
+<ol><li>cat – dog</li><li>easy – difficult</li><li>better than – worse than</li>
+<li>deciduous – evergreen</li><li>pass – fail</li></ol>
+<p>Binary antonyms? <i>chalk–cheese</i>, <i>same–different</i>, <i>love–hate</i></p>`,
+a:`(1) M (2) G (3) C (4) B (5) B. chalk–cheese No; same–different Yes; love–hate No (you can neither love nor hate).`},
+{h:'Contradictoriness vs contradiction',p:'pp. 126–128, 138',
+k:`<ul><li><b>Contradiction</b> = a sense <i>property</i> of ONE sentence (necessarily false).</li>
+<li><b>Contradictoriness</b> = a sense <i>relation</i> between TWO sentences: they can’t both be true, i.e. one entails the negation of the other.</li>
+<li>Antonymy is the word-level counterpart.</li>
+<li>Swapping antonyms does <b>not</b> always give contradictories: <i>three male cats / three female cats</i>, <i>some people love / hate Californians</i>.</li></ul>`,
+e:`<p>Q7: Contradictories?</p>
+<ol><li>Max baked the cake / The cake was baked by Max</li>
+<li>Max is Sam’s father / Max is Sam’s child</li>
+<li>This class begins at 9:45 a.m. / …at 8:45 p.m.</li>
+<li>Jane died / Jane is still alive</li></ol>`,
+a:`(1) No, they are paraphrases. (2) Yes (3) Yes (4) Yes: each entails the negation of the other.`},
+{h:'Ambiguity: lexical vs structural',p:'pp. 128–129, 135–136',
+k:`<div class="def">A sentence is <b>ambiguous</b> if it has two paraphrases that are not paraphrases of each other.</div>
+<ul><li><b>Lexical</b>: one word has two senses (<i>The captain corrected the list</i>).</li>
+<li><b>Structural</b>: different grammar groupings, with no ambiguous word (<i>The chicken is ready to eat</i>).</li>
+<li>Show structure with brackets: <b>[old men] and women</b> vs <b>old [men and women]</b>.</li>
+<li>An ambiguous word has two synonyms that aren’t synonyms of each other (<i>trunk</i>).</li></ul>`,
+e:`<p>Give two non-equivalent paraphrases, then say lexical or structural:</p>
+<ol><li>The chicken is ready to eat</li><li>Visiting relatives can be boring</li>
+<li>They passed the port at midnight</li><li>The captain corrected the list</li>
+<li>The boy saw the man with a telescope</li></ol>`,
+a:`(1) ready to be eaten / ready to eat food: structural. (2) visiting them is boring / relatives who visit are boring: structural. (3) seaport / port wine: lexical. (4) corrected the inventory / the tilt: lexical. (5) the boy used the telescope / the man had it: structural.`},
+{h:'Homonymy, polysemy, vagueness',p:'pp. 130–132',
+k:`<table><tr><th>Term</th><th>Senses are…</th><th>Ex.</th></tr>
+<tr><td><b>Homonymy</b></td><td>unrelated, by accident</td><td>bank (money / river)</td></tr>
+<tr><td><b>Polysemy</b></td><td>clearly related</td><td>mouth (river / animal)</td></tr>
+<tr><td><b>Vagueness</b></td><td>one flexible sense</td><td>aunt</td></tr></table>
+<ul><li>These form a <b>continuum</b>: homonymy ← polysemy → vagueness, so lines are hard to draw.</li>
+<li>Polysemy works across parts of speech (<i>run</i>).</li></ul>`,
+e:`<p>Homonymy (H) or polysemy (P)?</p>
+<ol><li>bark (dog / tree)</li><li>fork (road / cutlery)</li><li>tail (coat / animal)</li>
+<li>steer (guide / young bull)</li><li>punch (blow / drink)</li></ol>
+<p><em class="x">Q14: why is the homonymy/polysemy line hard to draw, and why do lexicographers care?</em></p>`,
+a:`(1) H (2) P (3) P (4) H (5) H. Q14: relatedness is a matter of degree and speakers’ intuitions; dictionaries must decide whether to list one entry or several.`},
+{h:'Words vs sentences; what is not ambiguity',p:'pp. 133–136',
+k:`<p><b>Correct statement:</b> some sentences with ambiguous words are ambiguous, others aren’t; and some sentences with <u>no</u> ambiguous words are ambiguous.</p>
+<table><tr><th></th><th>Ambiguous sentence</th><th>Unambiguous</th></tr>
+<tr><td>Has ambiguous word</td><td>✔</td><td>✔</td></tr>
+<tr><td>No ambiguous word</td><td>✔ (structural)</td><td>✔</td></tr></table>
+<ul><li><b>Not ambiguity</b>: <b>referential versatility</b> (<i>she</i> refers to many people, one sense) and <b>vagueness</b> (<i>hill/mountain</i>).</li></ul>`,
+e:`<p>Ambiguous (A) or not (NA)?</p>
+<ol><li>A KIND young man helped me CROSS the road</li><li>I’m very CROSS with you</li>
+<li>I observed John in the garden</li><li>We had to decide on the bus</li></ol>
+<p><em class="x">Q18 test: only an ambiguous word lets you say “I punched the paper but I didn’t punch the paper.”</em></p>`,
+a:`(1) NA (2) NA (3) A, structural (4) A, structural. Items 1–2 contain ambiguous words but the context fixes the sense; 3–4 have none yet are ambiguous.`}
+]},
+{id:'u27',n:'Unit 27',t:'Non-literal meaning: idioms, metaphor, metonymy',pg:'book pp. 327–344',c:'--c27',rows:[
+{h:'Literal vs non-literal; idioms',p:'pp. 327–329',
+k:`<div class="def"><b>Idiom</b>: multi-word phrase whose meaning is idiosyncratic and <b>not compositional</b> (not built from its words’ literal senses).</div>
+<ul><li>Literal meaning: independent of context and compositional. Non-literal meaning is speaker meaning.</li>
+<li>Most idioms also have a possible literal reading; <b>context</b> decides: <i>let the cat out of the bag</i> (reveal a secret).</li>
+<li>Many idioms are partly compositional and metaphorical in origin.</li></ul>`,
+e:`<p>Give the literal and idiomatic sense and a context for each:</p>
+<ol><li>The people let their hair down</li><li>We hauled them over the coals</li>
+<li>He put his foot in his mouth</li></ol>`,
+a:`(1) literal: hair hangs loose / idiomatic: relaxed and behaved freely (party). (2) carried something over hot coals / disciplined people. (3) a foot actually in a mouth (a dog licking) / said something inappropriate.`},
+{h:'Metaphor (Lakoff &amp; Johnson)',p:'pp. 329–333',
+k:`<div class="def"><b>Metaphor</b>: a mental mapping from a familiar <b>source domain</b> onto a less familiar, abstract <b>target domain</b>.</div>
+<ul><li>Written in caps: <b>TARGET IS SOURCE</b> (ARGUMENT IS WAR).</li>
+<li><b>Frozen/isolated</b> metaphors stand alone: <i>My car is a lemon</i>, <i>Dr Jones is a butcher</i> (can’t say <i>a pear</i>).</li>
+<li>Literal reading is anomalous, so we look for the intended meaning; a <b>simile</b> (“like a lemon”) is a related view.</li></ul>`,
+e:`<p>What is anomalous literally, and what is meant?</p>
+<ol><li>Frank is a snake in the grass</li><li>Sam is a pig</li>
+<li>Marie is sitting at the head of the table</li></ol>`,
+a:`(1) Frank is classed as a snake / untrustworthy. (2) Sam is classed as a pig / sloppy. (3) a table has no literal head / she sits at the end reserved for the important person.`},
+{h:'Structural and orientational metaphors',p:'pp. 333–336',
+k:`<p><b>Structural</b>: one whole concept structured by another, with many expressions: <b>ARGUMENT IS WAR</b> (attack, defend, win), <b>TIME IS MONEY</b>, <b>LIFE IS A JOURNEY</b>.</p>
+<ul><li>One target can have several sources: IDEAS ARE MONEY / PEOPLE / PLANTS.</li></ul>
+<p><b>Orientational</b>: spatial orientation (up/down) gives structure: <b>HAPPY IS UP</b>.</p>
+<ul><li>Systematic and grounded in physical/cultural experience; all UP metaphors are positive.</li></ul>`,
+e:`<p>Name the metaphor:</p>
+<ol><li>We have come to a crossroads in our life</li><li>Stop wasting my time</li>
+<li>Her ideas spawned new approaches / He is the father of modern biology</li>
+<li>That idea died on the vine</li></ol>
+<p>Which UP metaphor? (a) peak of health (b) on top of the situation (c) number keeps going up (d) high standards</p>`,
+a:`(1) LIFE IS A JOURNEY (2) TIME IS MONEY (3) IDEAS ARE PEOPLE (4) IDEAS ARE PLANTS. (a) HEALTH IS UP (b) CONTROL IS UP (c) MORE IS UP (d) VIRTUE IS UP.`},
+{h:'Ontological metaphors and personification',p:'pp. 336–338',
+k:`<div class="def"><b>Ontological</b>: abstract things (events, emotions, ideas) treated as objects or substances.</div>
+<ul><li><b>Entity/substance</b>: INFLATION IS AN ENTITY. It lets us <b>refer</b>, <b>quantify</b>, <b>identify aspects</b>, <b>identify causes</b>, <b>set goals</b>.</li>
+<li><b>Container</b>: states/events have an inside (<i>in love</i>, <i>fell into depression</i>).</li>
+<li><b>Personification</b>: the entity is given human traits (<i>Cancer caught up with him</i>).</li></ul>`,
+e:`<p>Which function is shown?</p>
+<ol><li>John set out to seek his fame and fortune</li><li>His fear of flying is getting better</li>
+<li>Mary has a lot of hostility toward her brother</li>
+<li>His lack of moral fibre makes him weak</li></ol>
+<p>Container? <i>John and Mary are in love</i></p>`,
+a:`(1) goal / motivating action (2) referring (3) quantifying (4) identifying a cause. Container: yes, <i>being in love</i> is a container (state).`},
+{h:'Metonymy',p:'pp. 338–340',
+k:`<div class="def"><b>Metonymy</b>: an entity refers to another entity <b>associated</b> with it: <i>The ham sandwich is waiting for his bill</i>.</div>
+<ul><li>Systematic, not random. Common types: PART FOR WHOLE, PLACE FOR INSTITUTION, PLACE FOR EVENT, PRODUCER FOR PRODUCT, CONTROLLER FOR CONTROLLED, OBJECT USED FOR USER, INSTITUTION FOR PEOPLE RESPONSIBLE, FACE FOR PERSON.</li>
+<li>Unlike metaphor (comparison across domains), metonymy is a <b>link within one domain</b>.</li></ul>`,
+e:`<p>Name the metonymy type:</p>
+<ol><li>Watergate was an important scandal</li><li>The rancher needs more hands</li>
+<li>Hollywood keeps putting out mediocre movies</li><li>The art collector bought an expensive Picasso</li>
+<li>Hitler conquered Poland</li><li>She’s just another pretty face</li></ol>`,
+a:`(1) PLACE FOR EVENT (2) PART FOR WHOLE (3) PLACE FOR INSTITUTION (4) PRODUCER FOR PRODUCT (5) CONTROLLER FOR CONTROLLED (6) FACE FOR PERSON.`}
+]}
+];
+const X={
+u9:[
+[`<b>Entry test (p. 93).</b> (1) Which are two-place predicates: <i>below, smother, sleep, come, annihilate, vanish, afraid (of)</i>? (2) Place <i>referent, extension, prototype</i> in the chart (thing referred to on one occasion / set of things the predicate could refer to / thing typically referred to).`,
+`<b>Intro (pp. 93–94).</b> Yes/No: (1) Ever said “it depends what you mean by X”? (2) Ever argued over a fact, then found a key word meant something else to the other person? (3) Once meaning is agreed, can the factual question usually be answered? (4) If two people agree on all word meanings, are remaining disagreements about fact? (5) If we agreed on no meanings, could a factual disagreement even be stated?`,
+`<b>Stuck conversations (pp. 94–95).</b> Write the meaning convention speaker B ignores. (1) A: “An animal on the clothes pole… a cat.” B: “How do you know it was an animal?” (2) B: “My neighbour’s child is an adult… still a child.” (3) B: “I killed Ben’s parrot… it’s not dead.”`],
+[`<b>T / F / D (p. 95–96).</b> (a) Cats are animals (b) Bachelors are unmarried (c) Cats never live more than 20 years (d) Bachelors cannot form lasting relationships (e) Cats are not vegetables (f) Bachelors are male (g) No cat likes to bathe (h) Bachelors are lonely. Which could ANY speaker judge? Which are true by sense? Which depend on facts?`,
+`<b>A or S (p. 96).</b> (1) John’s brother is nine years old (2) John’s nine-year-old brother is a boy (3) Sam’s wife is married (4) Sam’s wife is not German (5) My watch is slow (6) My watch is a device for telling the time`,
+`<b>A, S or C (p. 97).</b> (1) That girl is her own mother’s mother (2) The boy is his own father’s son (3) Alice is Ken’s sister (4) Some typewriters are dusty (5) If it breaks, it breaks (6) John killed Bill, who remained alive for many years after`,
+`<b><i>Man / human</i> (p. 98).</b> Yes/No: (1) Does the analyticity of <i>That man is human</i> depend on a relation between <i>man</i> and <i>human</i>? (2) Choose: sense of <i>man</i> includes / is included in / is identical to that of <i>human</i>. (3) Does this relation hold between <i>man</i> and <i>tall</i>? (4) Does its absence explain why <i>This man is tall</i> is not analytic?`,
+`<b>SG Q2 (p. 103).</b> If <i>John is a bachelor</i> is true, are these true or false: John is male / unmarried / human / adult?`,
+`<b>SG Q3–Q7 (p. 104).</b> Analytic, synthetic or contradiction? (explain unclear ones) 3: All bachelors are (a) unmarried (b) happy (c) married. 4: All misers are (a) stingy (b) rich (c) waste money (d) miserable. 5: (a) All carnivores eat meat (b) All mammals produce live young. 6: (a) My unmarried sister is married to a bachelor (b) This stool has a broken back. 7: Kings are (a) monarchs (b) male (c) fathers; (d) George Washington was the first president (e) Witches are wicked (f) My brother is an only child (g) Puppies are human.`,
+`<b>SG Q8.</b> Explain why synthetic sentences are potentially informative whereas analytic sentences and contradictions are not.`],
+[`<b>Necessary / sufficient (p. 99).</b> Yes/No: (1) <i>three-dimensional object</i> necessary for <i>sphere</i>? (2) …for <i>circle</i>? (3) <i>3-D and circular in cross-section</i> sufficient for <i>sphere</i>? (4) <i>3-D with all surface points equidistant from one point</i> sufficient? (5) <i>male</i> necessary for <i>bachelor</i>? (6) <i>adult, male, human, unmarried</i> sufficient for <i>bachelor</i>?`,
+`<b>Adequate definitions? (p. 100).</b> (1) father = male parent (2) wife = female spouse (3) grandfather = parent’s father (4) hexagon = five-sided plane figure`,
+`<b><i>Game</i> (p. 100).</b> For each dictionary definition give (a) a game it does not cover, (b) a non-game it covers. (1) “An amusement or diversion” (2) “A contest, physical or mental, according to set rules, undertaken for amusement or for a stake”`,
+`<b>Yes/No (p. 101).</b> (1) Is <i>activity</i> necessary for <i>game</i>? (2) Is <i>game</i> necessary for <i>tennis</i>? (3) Is <i>chess</i> sufficient for <i>game</i>? (4) Is <i>flower</i> necessary for <i>rose</i>?`,
+`<b>SG Q9.</b> Give necessary conditions for: table, car, sister, teacher.`,
+`<b>SG Q10.</b> Can a necessary and sufficient set fully characterise <i>mother</i>? Try two sets, then explain why they fail (birth, surrogate, step, adoptive, foster, genetic mother…).`],
+[`<b>Stereotypes (p. 102).</b> Give (1) four features for <i>elephant</i> (nothing from its sense) (2) two for <i>mother</i> (3) four for <i>cup</i> (4) four for <i>building</i>.`,
+`<b>SG Q11.</b> Difference between prototype and stereotype (semantic feature)?`,
+`<b>SG Q1 (p. 103).</b> Explain in your own words: sense, analytic, synthetic, contradiction, necessary condition, sufficient set, sense properties of sentences, stereotype.`]
+],
+u10:[
+[`<b>Entry test (p. 105).</b> (1) In “I didn’t mean you, I meant Patrick” does <i>mean</i> show sense or reference? (2) In “<i>ochlocracy</i> means government by the mob”? (3) Pick the right account of sense. (4) A/S/C: (a) John is simultaneously a man and not a human being (b) Mussolini was an Italian (c) Every female dog is a bitch.`,
+`<b>Same sense? (p. 106).</b> Yes/No: (1) conceal/hide the evidence (2) purchase/buy a coat (3) tomatoes large/ripe (4) a loose/short definition (5) profound/deep sympathy (6) wide/broad street`,
+`<b>Same (S) or different (D) (p. 107).</b> (1) fall/autumn (2) freedom/liberty (3) boot/trunk of the car (4) house/apartment (5) wound in head/guts (6) bloke/chap`,
+`<b>Shared senses (pp. 107–108).</b> For each pair write (a) a sentence where both fit, (b) one where only one fits: (2) ripe/mature (3) broad/wide (4) earth/soil (5) side/edge.`,
+`<b>SG Q2.</b> Is it easier to learn words one by one or as a system of sense relations? Explain.`,
+`<b>SG Q3.</b> What is synonymy? Why is it hard to define? Does true synonymy exist? Give examples.`,
+`<b>SG Q4.</b> Which capitalised pairs share a sense? (a) sleeps on the SOFA/COUCH (b) BIG/LARGE family (c) horse TROTTED/RAN (d) table SMOOTH/FLAT (e) HIGH/TALL building (f) road FLAT/SLIPPERY`,
+`<b>SG Q5.</b> For each pair give an interchangeable sentence and one non-interchangeable use: small/little, hard/difficult, long/extended, lady/woman, cheap/inexpensive, bright/well-lit, sad/dejected, rob/steal, and your pairs from Q4.`,
+`<b>SG Q6.</b> Find milder euphemisms for: war, crazy, damn, fired from a job, blind, toilet, poor, crippled, stupid (+ extra examples).`,
+`<b>SG Q7.</b> Complete neutral / positive / negative sets (e.g. careful: scrupulous / keep a sharp eye on): save money, reserved, levelheaded, inquisitive, lagging, laugh, talk, old, immature.`],
+[`<b>Paraphrase? P / NP (p. 109).</b> (1) John is the parent of James / James is the child of John (2) …parent of James / James is the parent of John (3) My father owns this car / This car belongs to my father (4) The fly was on the wall / The wall was under the fly (5) Some countries have no coastline / Not all countries have a coastline (6) Fred sent Mary a new book / …a new book to Mary (7) Jerry took out the garbage / took the garbage out`,
+`<b>Same entailments? (p. 113).</b> Yes/No: (1) No one has led a perfect life / Someone has led a perfect life (2) We’ve just bought a dog / …bought something (3) The house was concealed / hidden by the trees (4) I ran to the house / I went to the house (5) It is hard to lasso elephants / Elephants are hard to lasso`,
+`<b>SG Q8.</b> What is a paraphrase? How do synonymy and paraphrase differ?`,
+`<b>SG Q9.</b> Give as many paraphrases as you can: (a) I gave the book to my friend (b) Your child took out the garbage (c) It is likely that Fred will win the race (d) John is easy to please (e) The sales clerk received the money from me (f) Some students have a job`],
+[`<b>Add hyponyms (p. 110).</b> pig (sow, …), tree (beech, …), virtue (honesty, …), emotion (fear, …), strike (transitive verb), pleasant.`,
+`<b>More specific (p. 111).</b> (a) “A man, 5 ft 8, black hair, moustache, beige duffle coat, blue jeans…” vs (b) “A man in a duffle coat”. Which is more specific? gives more information? describes more men? Does more information increase or reduce the range described?`,
+`<b>SG Q10.</b> What is hyponymy? What is a taxonomy?`,
+`<b>SG Q11.</b> Build a taxonomy (superordinate, hyponyms, co-hyponyms; note problems): (a) hammer, screwdriver, wrench, awl, tool, pliers (b) carpenter, electrician, craftsman, plumber (c) mammal, human, animal, amphibian, reptile, frog, snake (d) shatter, crack, break, smash, fracture (e) man, woman, husband, bachelor, wife, human, widow. Other fields using taxonomies?`,
+`<b>SG Q12–13.</b> Explain why hyponymy involves entailment. Give one sentence each entails and does NOT entail: (a) John is a bachelor (b) John is a widower (c) Mary is divorced (d) This is a tulip`],
+[`<b>Entailment C / I (p. 112).</b> (1) John cooked an egg ⊨ John boiled an egg (2) John boiled an egg ⊨ John cooked an egg (3) I saw a boy ⊨ I saw a person (4) John stole a car ⊨ John took a car (5) His speech disturbed me ⊨ His speech deeply disturbed me`,
+`<b>Summary chart (p. 113).</b> Place entailment, paraphrase, hyponymy, synonymy: one-way vs two-way × sentences vs words.`,
+`<b>Columns (pp. 113–114).</b> (1) How are tulip/flower, sheep/animal, steal/take, square/rectangular related? (2) How are the sentences built from them (Henry was chewing a tulip / a flower…) related?`,
+`<b>SG Q14.</b> Hyponymy is to ____ as synonymy is to ____.`],
+[`<b>The rule (p. 114).</b> Which of (a), (b), (c) states the Basic Rule of Sense Inclusion correctly? (c: X hyponym of Y, so A entails B; a and b reverse it.) Explain why.`,
+`<b>Negatives (p. 115).</b> Relation between “Henry was not chewing a tulip / …a flower”, “Denis didn’t get savaged by a sheep / an animal”, etc.? Finish the rule for negative sentences.`,
+`<b><i>All</i> (p. 115).</b> Relation between “Henry chewed up all my tulips / flowers”? What qualification is needed?`,
+`<b>Gradable words (p. 116).</b> Entailments between: John saw a big mouse / big animal; A tall pygmy / tall person; a small bus / small vehicle; an expensive sandwich / expensive meal?`,
+`<b>SG Q15–17.</b> (15) What does the rule say about “Mary bought a house / a building”? (16) Why does it fail for “did not buy a house / a building” and “bought all the houses / all the buildings”; how must it change? (17) Any entailment between “Mary bought a big house / a big building”?`,
+`<b>SG Q1.</b> Explain: synonymy, paraphrase, hyponymy, superordinate, Basic Rule, sense relations, intension, symmetrical hyponymy, entailment, transitive relation, co-hyponyms.`]
+],
+u11:[
+[`<b>Entry test (p. 120).</b> (1) Analyticity is a sense relation/property of sentences/predicates? (2) <i>John is older than himself</i>: A/S/C? (3) <i>I detest semantics</i> vs <i>I am not fond of semantics</i>? (4) Which statement is correct? (5) Synonymy : ? :: hyponymy : ?`,
+`<b>Opposites (p. 121).</b> Quick opposite of: hot, thick, buy, lend, male, dead, lunch, liquid.`,
+`<b>Binary antonyms? (p. 122).</b> (1) chalk–cheese (2) same–different (3) copper–tin (4) dead–alive (5) married–unmarried (6) love–hate`,
+`<b>Four-way charts (p. 122).</b> Fill: man, boy, woman, girl (male/female × adult/non-adult); bachelor, spinster, husband, wife (male/female × married/unmarried). Is <i>girl</i> the antonym of <i>man</i>? <i>wife</i> of <i>bachelor</i>?`,
+`<b>Converses? (p. 123).</b> (1) below–above (2) grandparent–grandchild (3) love–hate (4) conceal–reveal (5) greater than–less than (6) own–belong to. Also: if John bought a car from Fred, did Fred sell it to John? Are buy/sell, borrow/lend, give/take, come/go converses?`,
+`<b>Systems (pp. 124–125).</b> (1–2) system and size for Spring/Summer (3–4) for solid/gas (5) a seven-member system (6) four-member systems. How many colour words, plant names, metal names? Three more open-ended systems.`,
+`<b>Gradable? (pp. 125–126).</b> Gradable antonyms? tall–short, long–short, clever–stupid, top–bottom, love–hate. Test with <i>very/how?</i>: near, cheap, beautiful, electrical, triangular.`,
+`<b>Classify B / M / C / G (p. 126).</b> (1) cat–dog (2) easy–difficult (3) good–bad (4) better than–worse than (5) deciduous–evergreen (6) pass–fail (7) urban–rural`,
+`<b>SG Q2–Q3.</b> (2) Why is oppositeness not simple? What do two words need to be antonyms? (3) Binary antonyms? wood/metal, big/small, awake/asleep, honest/dishonest, happy/sad, give/receive, present/absent, in/out`,
+`<b>SG Q4–Q5.</b> (4) Think of more multiple-incompatibility systems. (5) Type of each: high/low, punch/slap, husband/wife, higher/lower, pregnant/not pregnant, legal/illegal, lessor/lessee, expensive/cheap, table/chair, parent/offspring`],
+[`<b>Contradictories? (p. 127).</b> (1) John murdered Bill / Bill was murdered by John (2) John murdered Bill / John did not kill Bill (3) Bill died / James can’t swim (4) Mary is Ann’s parent / child (5) Room 404 is below / above this one (6) This doorhandle is brass / plastic`,
+`<b>Statement A (pp. 127–128).</b> Do these conform (yes/no)? (1) This cat is male / female (2) John hates / loves Californians (3) This mouse is dead / alive (4) John owns three male / female cats (5) Some people love / hate Californians (6) I found a dead / live mouse in the shower`,
+`<b>SG Q6.</b> Difference between a contradiction and contradictoriness?`,
+`<b>SG Q7–Q9.</b> (7) Contradictories? (a) Max baked the cake / The cake was baked by Max (b) Max is Sam’s father / child (c) begins at 9:45 a.m. / 8:45 p.m. (d) Jane died / Jane is still alive. (8) Show each pair that contradicts entails the negation of the other. (9) Give your own pair that does and one that does NOT contradict.`],
+[`<b>Two paraphrases (pp. 128–129).</b> (1) The chicken is ready to eat (2) Visiting relatives can be boring (3) They passed the port at midnight (4) The thing that bothered Bill was crouching under the table (5) The captain corrected the list`,
+`<b>Ambiguous words (pp. 129–130).</b> Give two non-synonymous synonyms: bust, plane, crop, pen, sage.`,
+`<b>SG Q10.</b> Disambiguate: (a) Climbing plants can look strange (b) Jane waited by the bank (c) They are moving sidewalks (d) The English history teacher knows a lot (e) The minister married my sister (f) She’s selling synthetic buffalo hides (g) The long drill was boring (h) The boy saw the man with a telescope (i) He gave me a punch (j) The grass was very expensive`,
+`<b>SG Q11.</b> Which sentences in Q10 are structurally ambiguous, which lexically?`,
+`<b>Brackets (p. 136).</b> Show the two readings of <i>old men and women</i> with square brackets.`],
+[`<b>Relatedness (p. 131).</b> What do the two senses share? (2) cup (3) guard (4) ceiling (5) Earth/earth (6) drive`,
+`<b>H or P? (p. 132).</b> (1) bark (2) fork (3) tail (4) steer (5) lip (6) punch`,
+`<b>Two sentences (p. 133).</b> For each word write two sentences showing distinct senses: rock, hard, file. Then give two parts of speech: sack, fast, flat.`,
+`<b>SG Q12.</b> Common senses and how they relate: iron, conductor, eye, face, foot, around, flight, go, hand, + your own.`,
+`<b>SG Q13.</b> More senses of <i>run</i>; find the most basic one and how the others derive from it.`,
+`<b>SG Q14.</b> Why is the homonymy/polysemy line hard to draw? Example; why does it matter to lexicographers?`,
+`<b>SG Q15.</b> How are the senses of <i>over</i> related? (lamp over the table, painting over the couch, walked over the log, tablecloth over the table, flew over the city, live over the river, movie is over, hands over her face, soldiers all over the field, spider all over the wall) + your own.`],
+[`<b>Statements A–D (pp. 133–134).</b> Which statement about ambiguous words and ambiguous sentences is correct? Say why the others fail.`,
+`<b>Ambiguous or not? (p. 134).</b> (a) A KIND young man helped me to CROSS the road (b) A pike is a KIND of fish (c) I’m very CROSS with you. Which two statements do these eliminate?`,
+`<b>Words vs sentence (pp. 134–135).</b> For each: (a) contains an ambiguous word? (b) sentence ambiguous? (1) I observed John in the garden (2) We had to decide on the bus (3) Fred said that he would pay me on Thursday. Which statement do they eliminate?`,
+`<b>Chart (p. 135).</b> Place in the 2×2 chart: (1) Semantics is a subdiscipline of Linguistics (2) Semantics is a branch of the study of language (3) John sawed a rotten branch off the ash tree (4) The drunken visitor rolled up the carpet (5) Cinderella watched the colourful ball`,
+`<b>SG Q16–Q17.</b> Your own examples: a sentence WITH ambiguous word(s) that is (a) unambiguous (b) ambiguous; a sentence with NO ambiguous words that is (a) unambiguous (b) ambiguous.`,
+`<b>SG Q18.</b> Which senses of <i>punch</i> fit “I punched the paper but I didn’t punch the paper”? Use the test to show <i>pig</i> is ambiguous.`,
+`<b>SG Q1.</b> Explain: binary antonymy, converses, multiple incompatibility, gradable antonyms, contradictoriness, lexical vs structural ambiguity, homonymy, polysemy, referential versatility, vagueness.`]
+],
+u27:[
+[`<b>Idiom senses (pp. 328–329).</b> For each give (a) literal and idiomatic sense, (b) a context for each: (1) The people let their hair down (2) We hauled them over the coals (3) He put his foot in his mouth`,
+`<b>SG Q2 (pp. 341–342).</b> For each: explain the literal anomaly, the non-literal meaning, and the isolated metaphor (or how far it is compositional). (a) done: snake in the grass (b) pulled my leg (c) painted the town red (d) kicked the bucket (e) up the creek (f) bee in her bonnet (g) sold me down the river (h) I’ll eat my hat (i) throw his weight around (j) Bite your tongue (k) a piece of my mind (l) hit it off (m) Eat your heart out (n) Jack is a pig (o) let the cat out of the bag (p) took the bull by the horns (q) spilled the beans`],
+[`<b>Anomaly + meaning (p. 330).</b> (1) Frank is a snake in the grass (2) Jane lives in a cottage at the foot of the mountain (3) Sam is a pig (4) Marie is sitting at the head of the table`,
+`<b>SG Q1.</b> Explain: literal vs non-literal, idiom, compositional, metaphor, isolated metaphor, source/target domain.`],
+[`<b>Name the structural metaphor (pp. 333–334).</b> (1) come a long way together; different paths; go far in life; crossroads (2) Stop wasting my time; save time; cost us two hours; spends too much time (3) put in her two cents; rich in ideas; treasure trove of ideas; wealth of new ideas`,
+`<b>Ideas (pp. 334–335).</b> (1) gave birth to a new way of thinking; father of modern biology; brainchild; spawned; died off (2) died on the vine; come to fruition; offshoot; many branches; plant a novel idea`,
+`<b>UP metaphors (p. 335).</b> Name each: (1) time to wake up (2) peak of health (3) on top of the situation (4) number going up (5) lofty position (6) high-quality work (7) high standards`,
+`<b>SG Q3.</b> Find the metaphor and add examples. A: foundation for your theory; needs more support; fall apart; collapsed; firm foundation. B: bad taste in my mouth; half-baked; digest; stewed; sink your teeth into. C: crazy about him; out of her mind; went mad; wild about; drove insane. D: odds are against me; play my cards right; chips are down; ace in the hole; toss up.`,
+`<b>SG Q4.</b> Write sentences for: THE MIND IS A MACHINE; LOVE IS A PHYSICAL FORCE; LOVE IS A (MEDICAL) PATIENT; LOVE IS WAR; LIFE IS A CONTAINER.`,
+`<b>SG Q5.</b> Find one or two more source domains for IDEAS with examples.`,
+`<b>SG Q6–Q7.</b> Add examples for: HEALTH, CONTROL/FORCE, MORE, HAPPY, GOOD, VIRTUE, HIGH STATUS IS UP. Then give a DOWN counterpart for each (e.g. come down with the flu).`,
+`<b>SG Q8–Q9.</b> (8) Why are positive notions associated with UP? (9) What metaphor and experiential basis lie behind <i>The answer to that question is up in the air</i>?`],
+[`<b>Referring, quantifying… (p. 337).</b> Which function? (1) John set out to seek his fame and fortune (2) His fear of flying is getting better (3) Mary has a lot of hostility toward her brother (4) her suggestion was a bad idea (5) His lack of moral fibre makes him weak`,
+`<b>Containers (p. 337).</b> Explain the container metaphor: (1) many runners in the race (2) got into car racing (3) in love (4) fell into a deep depression`,
+`<b>Personification (p. 338).</b> Explain what is personified: That theory explains everything; life has cheated me; Cancer caught up with him.`,
+`<b>SG Q10.</b> Which function? (a) the intensity with which she worked (b) out of compassion for the poor (c) too much hatred in the world (d) looking forward to finding a solution (e) the brutality of aggression is a major factor (f) working toward peace`],
+[`<b>Explain the metonymy (p. 338).</b> (1) We enjoy watching Hitchcock more than Spielberg (2) The Times asked a pertinent question (3) The White House refused to answer`,
+`<b>Match the type (p. 339).</b> (1) Watergate was an important scandal (2) needs some more hands (3) The buses are on strike (4) Hollywood keeps putting out mediocre movies (5) bought an expensive Picasso (6) Hitler conquered Poland (7) The Army needs many new soldiers (8) just another pretty face`,
+`<b>SG Q11.</b> Three more sentences for each: PLACE FOR EVENT, PART FOR WHOLE, OBJECT USED FOR USER, PLACE FOR INSTITUTION, PRODUCER FOR PRODUCT, CONTROLLER FOR CONTROLLED, INSTITUTION FOR PEOPLE RESPONSIBLE, and another type of your own.`,
+`<b>SG Q12.</b> Which metonymy? A: fill the car with gas; use the bathroom; China won the championship. B: The pot is boiling; Room 44 needs more towels; The bus in front of us decided to turn left.`]
+]};
+const KT={
+u9:['sense','analytic','synthetic','contradiction','necessary condition','sufficient set of conditions','stereotype','prototype','extension'],
+u10:['synonymy','paraphrase','hyponymy','superordinate','co-hyponyms','entailment','transitive relation','intension','Basic Rule of Sense Inclusion'],
+u11:['binary antonyms','converses','multiple incompatibility','gradable antonyms','contradictoriness','lexical ambiguity','structural ambiguity','homonymy','polysemy','vagueness'],
+u27:['idiom','compositional','metaphor','source / target domain','structural metaphor','orientational metaphor','ontological metaphor','personification','metonymy']};
+const LS='sem-answers-v2',$=id=>document.getElementById(id);
+let A={},ts=0,cur={u:'u9',v:'theory'},D=null,saveT,dbT;
+try{const s=JSON.parse(localStorage.getItem(LS)||'{}');A=s.a||{};ts=s.ts||0}catch(e){}
+const keys=u=>X[u.id].flatMap((t,ti)=>t.map((_,ei)=>u.id+'-'+ti+'-'+ei));
+const done=u=>keys(u).filter(k=>(A[k]||'').trim()).length;
+const Q={
+u9:[
+["Which sentence is analytic?",["John’s brother is nine years old","My watch is slow","Sam’s wife is married","Some typewriters are dusty"],2,"Being married is part of the sense of wife, so the sentence is true by sense alone. The others depend on facts."],
+["Which sentence is a contradiction?",["Cats are animals","That girl is her own mother’s mother","Alice is Ken’s sister","If it breaks, it breaks"],1,"Nobody can be her own mother’s mother: necessarily false."],
+["Why are synthetic sentences informative?",["They are always true","They contain rare words","Their truth depends on the world, so they tell you something new","They have no sense"],2,"Analytic sentences and contradictions tell you nothing new; synthetic ones do."],
+["Which is a necessary condition for being a bachelor?",["Being tall","Being male","Being rich","Being young"],1,"Male must hold; the others need not."],
+["What is a stereotype?",["The set of all things a word refers to","A definition true of every case","A word’s opposite","A list of typical features of a thing"],3,"A stereotype lists typical features; extension is the set of all referents; sense is more basic."],
+["Removing “not” from an analytic sentence containing it usually gives…",["a synthetic question","a paraphrase","a contradiction","a hyponym"],2,"Adding or removing “not” flips analytic ↔ contradiction."]],
+u10:[
+["Which pair has the same sense in the context given?",["house / apartment","head / guts","large / ripe tomatoes","conceal / hide the evidence"],3,"Only conceal/hide shares a sense here."],
+["Which pair are paraphrases?",["John is the parent of James / James is the parent of John","Some countries have no coastline / Not all countries have a coastline","The fly was on the wall / The wall was under the fly","Max baked the cake / Max ate the cake"],1,"Paraphrases entail each other: they express the same proposition."],
+["Scarlet is to red as…",["oak is to tree","tree is to oak","hot is to cold","buy is to sell"],0,"Scarlet is a hyponym of the superordinate red; oak is a hyponym of tree."],
+["John boiled an egg entails…",["John fried an egg","John ate an egg","John owned a hen","John cooked an egg"],3,"Boil is a hyponym of cook, so the more specific sentence entails the general one."],
+["Which pair does NOT give an entailment?",["Henry chewed a tulip → …a flower","Mary bought a big house → …a big building","Mary bought a house → …a building","Mary didn’t buy a building → …a house"],1,"Gradable adjectives like big break the Basic Rule: a big house is not necessarily a big building."],
+["Synonymy is called symmetrical hyponymy because…",["synonyms are co-hyponyms","one is the superordinate","each synonym is a hyponym of the other","synonyms are binary antonyms"],2,"If each includes the sense of the other, they have the same sense."]],
+u11:[
+["Dead / alive are…",["gradable antonyms","converses","multiple incompatibles","binary antonyms"],3,"Binary: two terms cover everything and one entails not the other."],
+["Buy / sell are…",["converses","binary antonyms","gradable antonyms","co-hyponyms"],0,"Converses: the same relation seen from opposite directions."],
+["Which adjective is gradable?",["electrical","triangular","hot","pregnant"],2,"It takes very and how?; the others do not."],
+["“The chicken is ready to eat” is ambiguous because…",["a word has two senses","it is a contradiction","chicken is vague","the sentence can be grouped in two ways"],3,"Structural ambiguity: no ambiguous word, but two groupings."],
+["Bank (money / river) is an example of…",["polysemy","homonymy","vagueness","converseness"],1,"Homonymy: unrelated senses. Polysemy has related senses (mouth)."],
+["X contradicts Y when…",["X is a synonym of Y","X is analytic","X entails not-Y","X is vaguer than Y"],2,"Contradictoriness is a relation between two sentences that cannot both be true."]],
+u27:[
+["What makes a phrase an idiom?",["It is always metaphorical","Its meaning is not built from the literal meanings of its words","It contains a verb","It is ungrammatical"],1,"Idioms are non-compositional."],
+["ARGUMENT IS WAR is a…",["structural metaphor","orientational metaphor","ontological metaphor","metonymy"],0,"One whole concept is structured by another."],
+["HAPPY IS UP is a…",["structural metaphor","orientational metaphor","personification","idiom"],1,"Spatial orientation structures the concept."],
+["“Cancer caught up with him” shows…",["metonymy","an orientational metaphor","a binary antonym","personification"],3,"An abstract entity is given human traits."],
+["“The ham sandwich wants his bill” is…",["a simile","a metaphor","an idiom","metonymy"],3,"The sandwich stands for the customer who ordered it."],
+["Key difference between metaphor and metonymy?",["Metonymy is literal","Metaphor maps across domains; metonymy links things within one domain","Metaphor never uses nouns","They are the same"],1,"Metaphor compares across domains; metonymy uses an association."]]};
+const QK=LS+'-quiz';let QS={};try{QS=JSON.parse(localStorage.getItem(QK)||'{}')}catch(e){}
+function qsave(){try{localStorage.setItem(QK,JSON.stringify(QS))}catch(e){}}
+function qsc(uid){const s=QS[uid];return s?Q[uid].reduce((t,q,i)=>t+(s.a&&s.a[i]===q[2]?1:0),0):0}
+function quizHtml(u){const qs=Q[u.id],s=QS[u.id]||(QS[u.id]={a:[],best:0});const done=qs.filter((_,i)=>s.a[i]!=null).length,sc=qsc(u.id);
+ let h=`<div class="pbar"><div><b>${sc}</b> / ${qs.length} correct</div><div class="trk"><i style="width:${done/qs.length*100}%"></i></div><span>Best: ${s.best||0}/${qs.length}</span><button class="lnk" onclick="qreset('${u.id}')">Retry ↺</button></div>`;
+ h+=qs.map((q,i)=>{const a=s.a[i],ans=a!=null,ok=a===q[2];return `<div class="xc${ans?(ok?' done':' bad'):''}"><div class="num">${i+1}</div><div class="xb"><p class="in"><b>${q[0]}</b></p><div class="its">${q[1].map((o,j)=>`<button class="op${ans?(j===q[2]?' ok':(j===a?' no':'')):''}"${ans?' disabled':''} onclick="qans('${u.id}',${i},${j})"><span class="mk">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div>${ans?`<div class="fb ${ok?'g':'r'}"><b>${ok?'Correct.':'Not quite.'}</b> ${q[3]}</div>`:''}</div></div>`}).join('');
+ if(done===qs.length){const p=sc/qs.length;h+=`<div class="xc"><div class="xb"><h3 style="margin:0 0 6px">Result: ${sc} / ${qs.length}</h3><p class="in">${p>=.9?'Excellent: you are ready for this unit.':p>=.6?'Good. Review the questions you missed in the Theory page, then retry.':'Go back to the Theory page, then retry the quiz.'}</p><button class="lnk" onclick="go('${u.id}','theory')">📖 Review theory</button> <button class="lnk" onclick="qreset('${u.id}')">Retry ↺</button></div></div>`}
+ return h}
+function qans(uid,i,j){const s=QS[uid];s.a[i]=j;if(Q[uid].every((_,k)=>s.a[k]!=null))s.best=Math.max(s.best||0,qsc(uid));qsave();render()}
+function qreset(uid){QS[uid].a=[];qsave();render()}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function prog(){U.forEach(u=>{const b=$('p-'+u.id);if(b)b.textContent=done(u)+'/'+keys(u).length})}
+function persist(){ts=Date.now();try{localStorage.setItem(LS,JSON.stringify({a:A,ts}))}catch(e){}
+ $('st').textContent='Saved ✓ '+new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+ clearTimeout(dbT);dbT=setTimeout(()=>{if(D)D.set({v:JSON.stringify({a:A,ts})}).catch(()=>{})},800)}
+function go(u,v,a){location.hash=u+'-'+v;if(a)setTimeout(()=>{const e=$(a);e&&e.scrollIntoView({behavior:'smooth'})},60)}
+function parse(body){const re=/\s*\((\d{1,2}|[a-k])\)\s/g;let m,pos=[],last=null;
+ while((m=re.exec(body))){const v=m[1],isN=/\d/.test(v),val=isN?+v:v.charCodeAt(0);if(last&&(last.isN!==isN||val<=last.val))continue;last={isN,val};pos.push({i:m.index,l:m[0].length,v})}
+ if(pos.length<2)return null;
+ return{intro:body.slice(0,pos[0].i).trim(),items:pos.map((p,j)=>({v:p.v,t:body.slice(p.i+p.l,j+1<pos.length?pos[j+1].i:undefined).trim()}))}}
+function card(e,n,k){let t='',body=e,chip='Practice',cls='',pg='';
+ const m=e.match(/^<b>(.*?)<\/b>\s*/);if(m){t=m[1];body=e.slice(m[0].length)}
+ t=t.replace(/\s*\((pp?\.\s*[\d–]+)\)/,(a,b)=>{pg=b;return ''}).replace(/\.$/,'');
+ if(/^SG/.test(t)){chip='End-of-unit';cls='sg'}else if(/^Entry/.test(t)){chip='Entry test';cls='en'}
+ const p=parse(body);
+ const q=p?(p.intro?`<p class="in">${p.intro}</p>`:'')+`<div class="its">${p.items.map(i=>`<div class="it"><span class="mk">${i.v}</span><span>${i.t}</span></div>`).join('')}</div>`:`<p class="in">${body}</p>`;
+ return `<div class="xc${(A[k]||'').trim()?' done':''}"><div class="num">${n}</div><div class="xb"><div class="xh"><b>${t}</b><span class="chip ${cls}">${chip}</span>${pg?`<span class="chip pg">📖 ${pg}</span>`:''}</div>${q}<textarea data-k="${k}" rows="3" placeholder="Write your answer here…">${esc(A[k]||'')}</textarea></div></div>`}
+function grow(t){t.style.height='auto';t.style.height=Math.max(90,t.scrollHeight+2)+'px'}
+function refresh(){if(cur.v!=='ex')return;const u=U.find(x=>x.id===cur.u),tot=keys(u).length,d=done(u);
+ $('pc').textContent=d;$('pf').style.width=(tot?d/tot*100:0)+'%';
+ X[u.id].forEach((t,ti)=>{const e=$('tp-'+ti);if(e){const c=t.filter((_,ei)=>(A[u.id+'-'+ti+'-'+ei]||'').trim()).length;e.textContent=c+'/'+t.length;e.classList.toggle('full',c===t.length)}})}
+function nextOpen(){const t=[...document.querySelectorAll('textarea')].find(x=>!x.value.trim());
+ if(t){t.closest('.topic').classList.remove('shut');t.scrollIntoView({behavior:'smooth',block:'center'});t.focus({preventScroll:true})}else $('st').textContent='All exercises answered 🎉'}
+function render(){
+ const u=U.find(x=>x.id===cur.u),main=$('main'),nav=$('nav');
+ nav.innerHTML=U.map(x=>`<button class="tab${x.id===cur.u?' on':''}" style="--c:var(${x.c})" onclick="go('${x.id}','${cur.v}')">${x.n}<small id="p-${x.id}"></small></button>`).join('');
+ const sec=document.createElement('section');sec.style.setProperty('--c','var('+u.c+')');
+ let h=`<div class="uh"><span class="n">${u.n}</span><h2>${u.t}</h2><small>${u.pg}</small></div>
+ <div class="seg"><button class="${cur.v==='theory'?'on':''}" onclick="go('${u.id}','theory')">📖 Theory</button><button class="${cur.v==='ex'?'on':''}" onclick="go('${u.id}','ex')">✏️ Exercises (${keys(u).length})</button><button class="${cur.v==='quiz'?'on':''}" onclick="go('${u.id}','quiz')">🎯 Quiz (${Q[u.id].length})</button></div>`;
+ if(cur.v==='theory'){
+  h+=`<div class="road">${u.rows.map((r,i)=>`<a href="#" onclick="event.preventDefault();$('t${i}').scrollIntoView({behavior:'smooth'})"><b>${i+1}</b> ${r.h}</a>`).join('<span>→</span>')}</div>`;
+  h+=u.rows.map((r,i)=>`<div class="card k" id="t${i}"><span class="tag">Topic ${i+1} of ${u.rows.length} · ${r.p}</span><h3>${r.h}</h3>${r.k}
+  <button class="lnk" onclick="go('${u.id}','ex','x-${i}')">Practise this topic →</button></div>`).join('');
+  h+=`<div class="card"><span class="tag">Checklist</span><h3>Terms you should be able to explain</h3><div class="chips">${KT[u.id].map(t=>`<span>${t}</span>`).join('')}</div></div>`;
+ }else if(cur.v==='quiz'){h+=quizHtml(u)}else{
+  const tot=keys(u).length;
+  h+=`<div class="pbar"><div><b id="pc">${done(u)}</b> / ${tot} answered</div><div class="trk"><i id="pf" style="width:${tot?done(u)/tot*100:0}%"></i></div><button class="lnk" onclick="nextOpen()">Next unanswered ↓</button></div>`;
+  let n=0;
+  h+=X[u.id].map((t,ti)=>{
+   const dn=t.filter((_,ei)=>(A[u.id+'-'+ti+'-'+ei]||'').trim()).length;
+   return `<section class="topic" id="x-${ti}"><div class="th" onclick="this.parentNode.classList.toggle('shut')"><span class="tn">${ti+1}</span><div><div class="tt">${u.rows[ti].h}</div><small>Theory ${u.rows[ti].p}</small></div><span class="tp${dn===t.length?' full':''}" id="tp-${ti}">${dn}/${t.length}</span><button class="lnk" onclick="event.stopPropagation();go('${u.id}','theory','t${ti}')">📖 Theory</button><span class="chev">▾</span></div><div class="tb">`+t.map((e,ei)=>{n++;return card(e,n,u.id+'-'+ti+'-'+ei)}).join('')+`</div></section>`}).join('');
+ }
+ sec.innerHTML=h;main.innerHTML='';main.appendChild(sec);prog();
+ main.querySelectorAll('textarea').forEach(t=>{grow(t);t.addEventListener('input',()=>{A[t.dataset.k]=t.value;grow(t);t.closest('.xc').classList.toggle('done',!!t.value.trim());prog();refresh();clearTimeout(saveT);saveT=setTimeout(persist,400)})});
+ $('tools').style.display=cur.v==='ex'?'flex':'none';
+}
+function route(){const m=(location.hash||'').match(/^#(u\d+)-(theory|ex|quiz)$/);if(m&&U.some(x=>x.id===m[1])){cur={u:m[1],v:m[2]}}render();if(!location.hash.includes('-'))window.scrollTo(0,0)}
+function allText(){let o='';U.forEach(u=>{let n=0;X[u.id].forEach((t,ti)=>t.forEach((_,ei)=>{n++;const a=(A[u.id+'-'+ti+'-'+ei]||'').trim();if(a)o+=u.n+' · Topic '+(ti+1)+' · Exercise '+n+'\n'+a+'\n\n'}))});return o||'(no answers yet)'}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(allText());$('st').textContent='Copied ✓'}catch(e){$('st').textContent='Copy blocked: use Download'}};
+$('dl').onclick=async()=>{try{const d=await claude.use('downloads');if(!d)throw 0;await d.save({filename:'semantics-answers.txt',data:allText()})}catch(e){$('st').textContent='Download unavailable here: use Copy'}};
+$('clr').onclick=()=>{if(confirm('Clear ALL your saved answers?')){A={};persist();render()}};
+window.addEventListener('hashchange',route);route();
+(async()=>{try{const us=await claude.use('user'),db=await claude.use('db');if(!us||!db)return;const id=await us.id();if(!id)return;
+ const ref=db.doc('data/users/'+id+'/answers/all');D=ref;const s=await ref.get();
+ if(s.exists){const r=JSON.parse(s.data().v);if(r.ts>ts){A=r.a||{};ts=r.ts;try{localStorage.setItem(LS,JSON.stringify({a:A,ts}))}catch(e){}render()}}
+ else if(Object.keys(A).length)ref.set({v:JSON.stringify({a:A,ts})}).catch(()=>{});
+ $('st').textContent='Synced to your account ✓'}catch(e){}})();
+
+</script>
+</body>
+</html>
